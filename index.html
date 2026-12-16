@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<script>
+// Appliquer la langue sauvegardée avant le premier rendu pour éviter un flash RTL.
+(function () {
+  try {
+    var l = localStorage.getItem('carflow_site_lang');
+    if (!l) l = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'ar';
+    if (l === 'fr') { document.documentElement.lang = 'fr'; document.documentElement.dir = 'ltr'; }
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CarFlow 6.1.1 — نظام إدارة وكالة كراء السيارات</title>
+<meta name="author" content="Hamza Saadi" />
+<meta name="robots" content="index, follow" />
+<meta name="description" content="CarFlow 6.1.1: نظام متكامل لوكالات كراء السيارات. عقود وفواتير، معاينات بالصور، مخالفات، صيانة، تقارير Excel، مشاركة عبر 11 منصة، أربعة مظاهر، وكتالوج 113 ماركة. تجربة 3 أيام مجانًا، دعم مجاني مدى الحياة، وتخصيص كامل." />
+<meta name="theme-color" content="#f6f8fd" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CarFlow" />
+<meta property="og:locale" content="ar_MA" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:title" content="CarFlow — نظام إدارة وكالة كراء السيارات" />
+<meta property="og:description" content="الإصدار 6.1.1: عقود، فواتير، معاينات، مخالفات، صيانة وتقارير في تطبيق واحد. جرّبه 3 أيام مجانًا — الدعم مدى الحياة مجاني." />
+<meta property="og:image" content="assets/app-01-dashboard.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CarFlow 6.1.1 — نظام إدارة وكالة كراء السيارات" />
+<meta name="twitter:description" content="عقود، فواتير، معاينات، مخالفات، صيانة وتقارير في تطبيق واحد. جرّبه 3 أيام مجانًا." />
+<meta name="twitter:image" content="assets/app-01-dashboard.png" />
+
+<link rel="icon" href="favicon.ico" />
+<link rel="apple-touch-icon" href="assets/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CarFlow",
+  "alternateName": "كارفلو",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "نظام متكامل لإدارة وكالات كراء السيارات: عقود وفواتير، معاينات تسليم واسترجاع بالصور، مخالفات، صيانة، تقارير مالية وفريق عمل.",
+  "softwareVersion": "6.1.1",
+  "datePublished": "2024-01",
+  "dateModified": "2026-12",
+  "author": { "@type": "Person", "name": "Hamza Saadi" },
+  "inLanguage": ["ar", "fr"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MAD", "description": "تجربة مجانية 3 أيام" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "هل التجربة مجانية فعلًا؟ وكم يومًا؟", "acceptedAnswer": { "@type": "Answer", "text": "نعم. التحميل والتجربة مجانيان بالكامل لمدة 3 أيام، بكل الوحدات وبلا حدود على عدد السيارات أو العقود. لا نطلب بطاقة بنكية ولا حسابًا." } },
+    { "@type": "Question", "name": "هل الدعم مجاني بعد الشراء؟", "acceptedAnswer": { "@type": "Answer", "text": "نعم، الدعم الفني عبر واتساب مجاني مدى الحياة، ويشمل التثبيت والاستخدام وتصحيح أخطاء البرنامج." } },
+    { "@type": "Question", "name": "هل أحتاج إلى إنترنت؟", "acceptedAnswer": { "@type": "Answer", "text": "لا. النسخة المحلية تعمل كاملة بدون إنترنت، وكل البيانات والصور على جهازك. الإنترنت مطلوب فقط للوضع السحابي أو لإرسال ملاحظة SOS." } },
+    { "@type": "Question", "name": "هل يمكنني نقل بيانات زبنائي من Excel؟", "acceptedAnswer": { "@type": "Answer", "text": "نعم. يستورد CarFlow الزبناء من Excel (.xlsx) وCSV وvCard مهما كان ترتيب الأعمدة، ويكشف الصفوف الخاطئة قبل الحفظ. وتُصدَّر التقارير إلى Excel أصلي وPDF وCSV." } },
+    { "@type": "Question", "name": "كيف يعمل الترخيص بعد انتهاء التجربة؟", "acceptedAnswer": { "@type": "Answer", "text": "تجرب 3 أيام بكل المزايا، ثم تدخل كود تفعيل مرتبطًا بجهاز الوكالة. النسخة المثبتة تتوقف إذا تعذر التحقق من الترخيص ولا تعمل على جهاز آخر." } },
+    { "@type": "Question", "name": "هل يعمل على Windows 7 أو 8؟", "acceptedAnswer": { "@type": "Answer", "text": "لا. CarFlow 6.1.1 يحتاج Windows 10 (البناء 17763) أو Windows 11 بنسخة 64-bit." } },
+    { "@type": "Question", "name": "هل توجد نسخة للهاتف؟", "acceptedAnswer": { "@type": "Answer", "text": "البرنامج تطبيق سطح مكتب لـ Windows. ويُستعمل الهاتف عبر شبكة الواي فاي لالتقاط صور السيارة والوثائق ورفعها مباشرة، أو لمسح رموز QR للتحقق من الوثائق." } },
+    { "@type": "Question", "name": "هل التطبيق موقّع بشهادة رقمية؟", "acceptedAnswer": { "@type": "Answer", "text": "ليس بعد، لذلك قد يظهر تحذير SmartScreen عند أول تشغيل. اضغط مزيد من المعلومات ثم التشغيل، أو تحقق من بصمة SHA-256 المنشورة مع النسخة في ملف SHA256SUMS.txt." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#top">تخطَّ إلى المحتوى</a>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<a class="try-link" href="#download" aria-label="جرّب CarFlow بنفسك — حمّل النسخة وابدأ التجربة المجانية">
+  <span class="try-link__icon" aria-hidden="true">
+    <span class="material-icons" aria-hidden="true">play_arrow</span>
+  </span>
+  <span class="try-link__label" aria-hidden="true">جرّب CarFlow</span>
+  <span class="try-link__bubble" aria-hidden="true">
+    <b>جرّب البرنامج بنفسك</b>
+    <span>لا تكتفِ بالمشاهدة — حمّل CarFlow وابدأ تجربتك المجانية.</span>
+  </span>
+</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="CarFlow — الصفحة الرئيسية">
+      <img decoding="async" src="assets/icon.png" alt="" width="36" height="36" />
+      <span>CarFlow<small>CAR RENTAL OS</small></span>
+      <span class="brand__ver" title="الإصدار الحالي">6.1.1</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="التنقل الرئيسي">
+      <a href="#features"><span class="material-icons" aria-hidden="true">check_circle</span> المزايا</a>
+      <a href="#whatsnew"><span class="material-icons" aria-hidden="true">new_releases</span> ما الجديد</a>
+      <a href="#screens"><span class="material-icons" aria-hidden="true">photo_library</span> الواجهة</a>
+      <a href="#modules"><span class="material-icons" aria-hidden="true">extension</span> الوحدات</a>
+      <a href="#pricing"><span class="material-icons" aria-hidden="true">payments</span> الأسعار</a>
+      <a href="#security"><span class="material-icons" aria-hidden="true">security</span> الأمان</a>
+      <a href="#faq"><span class="material-icons" aria-hidden="true">help</span> الأسئلة</a>
+      <a class="nav__m-cta" href="#download"><span class="material-icons" aria-hidden="true">download</span> ابدأ التجربة المجانية</a>
+    </nav>
+
+    <div class="nav__actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-toggle__btn" data-lang-toggle data-lang="ar" aria-pressed="true">AR</button>
+        <button type="button" class="lang-toggle__btn" data-lang-toggle data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <a class="icon-btn nav__gh" href="#source" aria-label="باقة السورس كود — للمطورين" title="باقة السورس كود">
+        <span class="material-icons" aria-hidden="true">code</span>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">
+        <span class="material-icons icon-sun" aria-hidden="true">light_mode</span>
+        <span class="material-icons icon-moon" aria-hidden="true">dark_mode</span>
+      </button>
+      <a class="btn btn--sm nav__download" href="#download">
+        <span class="material-icons" aria-hidden="true">download</span>
+        حمّل مجانًا
+      </a>
+      <button class="icon-btn nav__toggle" id="navToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">
+        <span class="material-icons" id="navToggleIcon" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow"><span class="dot"></span> الإصدار 6.1.1 · تجربة 3 أيام مجانًا · الدعم مدى الحياة مجاني</span>
+        <h1>أدر وكالة كراء السيارات<br /><span class="grad">من أول حجز إلى آخر فاتورة</span></h1>
+        <p class="hero__lead">
+          عقود وفواتير جاهزة للطباعة، معاينات تسليم واسترجاع بالصور من الهاتف، مخالفات مرتبطة بالعقود، صيانة بدورة كاملة،
+          وتقارير مالية. كله في تطبيق واحد يعمل بدون إنترنت — ويُخصَّص بالكامل حسب طريقة عملك.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--lg" href="#download">
+            <span class="material-icons" aria-hidden="true">download</span>
+            ابدأ التجربة المجانية
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#screens">شاهد الواجهة الحقيقية</a>
+        </div>
+        <div class="hero__meta">
+          <span><span class="material-icons" aria-hidden="true">check_circle</span> 3 أيام بكل المزايا</span>
+          <span><span class="material-icons" aria-hidden="true">check_circle</span> دعم مجاني مدى الحياة</span>
+          <span><span class="material-icons" aria-hidden="true">check_circle</span> بدون إنترنت</span>
+          <span><span class="material-icons" aria-hidden="true">check_circle</span> 4 مظاهر جاهزة</span>
+          <span><span class="material-icons" aria-hidden="true">check_circle</span> 11 منصة مشاركة</span>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <figure class="shot">
+          <div class="shot__bar">
+            <div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="shot__title">CarFlow — لوحة القيادة</span>
+          </div>
+          <img decoding="async" class="shot__img" src="assets/app-01-dashboard.png" width="1440" height="900" alt="لوحة قيادة CarFlow: حالة الأسطول، مداخيل 12 يومًا، تنبيهات تحتاج انتباهك" />
+        </figure>
+
+        <div class="badge-float badge-float--a">
+          <span class="badge-float__icon">
+            <span class="material-icons" aria-hidden="true">check_circle</span>
+          </span>
+          <span>مجاني 3 أيام<small>كل المزايا، بلا حد</small></span>
+        </div>
+        <div class="badge-float badge-float--b">
+          <span class="badge-float__icon">
+            <span class="material-icons" aria-hidden="true">verified_user</span>
+          </span>
+          <span>بياناتك عندك<small>حفظ محلي آمن</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="section section--tight" id="numbers" aria-label="أرقام CarFlow">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b data-count="113">113</b><span>ماركة سيارات عالمية</span></div>
+      <div class="stat"><b data-count="1275">1275</b><span>طرازًا في الكتالوج</span></div>
+      <div class="stat"><b data-count="11">11</b><span>منصة مشاركة عالمية</span></div>
+      <div class="stat"><b data-count="5">5</b><span>قوالب للوثائق</span></div>
+      <div class="stat"><b data-count="4">4</b><span>مظاهر جاهزة</span></div>
+      <div class="stat"><b data-count="19">19</b><span>إصدارًا موثقًا</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> قصة البرنامج ولماذا وُجد</span>
+      <h2>من حاجة وكالة واحدة<br /><span class="grad">إلى نظام متكامل بين يديك</span></h2>
+      <p>CarFlow ليس قائمة مزايا منفصلة، بل نظام واحد يربط كل خطوة في دورة عمل وكالة الكراء: من لحظة وصول الزبون حتى إغلاق الحساب ومراجعة الأداء.</p>
+    </div>
+
+    <div class="grid grid--2 about-lines reveal">
+      <article class="card">
+        <h3>البداية من حاجة حقيقية</h3>
+        <p>طُوِّر CarFlow لأول مرة في 2024 برنامجًا حسب الطلب لشركة كراء معينة، ولم يكن منتجًا عامًا أو معروفًا آنذاك، بل حلًا عمليًا لمشكلاتها اليومية.</p>
+      </article>
+      <article class="card">
+        <h3>عقود وفواتير احترافية</h3>
+        <p>قوالب عربية وفرنسية جاهزة للطباعة، ترقيم متسلسل لا يتكرر، حساب تلقائي للأسعار والضريبة والضمان، وتصدير PDF أو إرسال عبر واتساب.</p>
+      </article>
+      <article class="card">
+        <h3>حجوزات وأسطول مضبوط</h3>
+        <p>مخطط زمني يوضح حالة كل سيارة، مع منع التعارضات بين الحجوزات والصيانة، وإمكانية سحب الحجوزات بين السيارات والتواريخ بسهولة.</p>
+      </article>
+      <article class="card">
+        <h3>ملفات زبائن منظمة</h3>
+        <p>بيانات كاملة لكل زبون، تصنيف عادي أو VIP أو قائمة سوداء، صور البطاقة والرخصة من الوجهين، استيراد من Excel وCSV وvCard، وتنبيهات قبل الحجز عند وجود ملاحظة مهمة.</p>
+      </article>
+      <article class="card">
+        <h3>معاينات تسليم واسترجاع</h3>
+        <p>محاضر PDF بالصور، مخطط للأضرار، عداد الكيلومترات، مستوى الوقود، ومقارنة تلقائية بين حالة التسليم وحالة الاسترجاع.</p>
+      </article>
+      <article class="card">
+        <h3>مخالفات مرتبطة مباشرة</h3>
+        <p>كل مخالفة تُسجَّل مع العقد والسيارة والزبون، ثم تُفوتر وتُحصَّل ضمن نفس النظام بدل التتبع في دفاتر أو ملفات منفصلة.</p>
+      </article>
+      <article class="card">
+        <h3>صيانة بدورة كاملة</h3>
+        <p>متابعة كل مرحلة — انتظار، تنفيذ، إنجاز — مع التكلفة والفني ودرجة التقدم، إضافة إلى تنبيهات استحقاق الصيانة حسب الكيلومترات أو التاريخ.</p>
+      </article>
+      <article class="card">
+        <h3>تقارير مالية واضحة</h3>
+        <p>مداخيل شهرية وسنوية، مردودية كل سيارة، مصادر الدخل، نسبة استغلال الأسطول، وتصدير Excel (.xlsx) وCSV وPDF دون الحاجة إلى معادلات معقدة.</p>
+      </article>
+      <article class="card">
+        <h3>فريق وأمان عمليان</h3>
+        <p>أدوار وصلاحيات لكل موظف، سجل نشاط للعمليات المهمة، قفل PIN، حفظ محلي آمن، وخيار سحابي عند الحاجة مع إمكانية العمل دون إنترنت.</p>
+      </article>
+      <article class="card">
+        <h3>تطور نحو نسخة عامة وقابلة للتخصيص</h3>
+        <p>بعد سنوات من التطوير، أصبح CarFlow متاحًا للعموم مع إمكانية التخصيص حسب طلب كل وكالة في الحقول والقوالب والعملة والضرائب واللغة وقواعد العمل.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="section section--alt" id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> القرار الصحيح</span>
+      <h2>لماذا تختار برنامج CarFlow؟</h2>
+      <p>لأنه يحوّل العمل اليومي من ملفات متفرقة وخطوات يدوية إلى نظام واحد واضح، سريع، قابل للتخصيص ومصمم خصيصًا لعالم الكراء.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">speed</span></div>
+        <h3>يوفر وقت فريقك كل يوم</h3>
+        <p>الحجز والعقد والفاتورة والمعاينة والتقرير تتم من نفس النظام، دون إعادة إدخال البيانات أو البحث في عدة ملفات.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">verified_user</span></div>
+        <h3>يقلل الأخطاء والتعارضات</h3>
+        <p>البرنامج يمنع حجز سيارة في نفس الوقت، ويتحقق من الوثائق والدفعات والمخالفات قبل أن تتحول إلى خسائر.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">cloud_done</span></div>
+        <h3>بياناتك تبقى تحت سيطرتك</h3>
+        <p>الوضع المحلي يحفظ بياناتك على جهازك، مع نسخ احتياطية وملفات استعادة، دون ربط إجباري بسحابة خارجية.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">wifi_off</span></div>
+        <h3>يعمل حتى بدون إنترنت</h3>
+        <p>العقود والصور والتقارير تعمل محليًا بالكامل، ما يجعله مناسبًا للمكاتب والبيئات ضعيفة الاتصال.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">tune</span></div>
+        <h3>يتكيف مع طريقة عملك</h3>
+        <p>يمكن تعديل الحقول والقوالب والعملة والضرائب والأدوار واللغة حسب احتياجات وكالتك، بدل إجبارك على طريقة جاهزة لا تناسبك.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">support_agent</span></div>
+        <h3>دعم مباشر ومجاني</h3>
+        <p>تحصل على مساعدة عملية عبر واتساب في التثبيت والاستخدام والتخصيص، مع تجربة مجانية قبل أي التزام.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE ============ -->
+<section class="section" id="free">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> ابدأ مجانًا وبدون مخاطرة</span>
+      <h2>جرّب كل شيء مجانًا. <span class="grad">وادفع فقط إذا أعجبك.</span></h2>
+      <p>لا نطلب بطاقة بنكية. لا نطلب حسابًا. تحمّل البرنامج وتعمل به كاملًا لمدة 3 أيام على بياناتك الحقيقية.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card card--accent reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">schedule</span></div>
+        <h3>3 أيام تجربة مجانية كاملة</h3>
+        <p>كل الوحدات مفتوحة: عقود، فواتير، معاينات، تقارير وصلاحيات. بلا قيود على عدد السيارات أو العقود. تحتاج أكثر من 3 أيام لتقرر؟ <b>كلمنا ونمدد لك</b>.</p>
+      </article>
+
+      <article class="card card--accent reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">support_agent</span></div>
+        <h3>دعم فني مجاني مدى الحياة</h3>
+        <p>واتساب مباشر مع المطوّر، بلا تذاكر وبلا انتظار. مساعدة في التثبيت، الأسئلة، وتصحيح الأخطاء — <b>مجانًا دائمًا</b>، حتى قبل أن تدفع.</p>
+      </article>
+
+      <article class="card card--accent reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">tune</span></div>
+        <h3>تخصيص كامل حسب حاجتك</h3>
+        <p>البرنامج يُعدَّل على مقاس وكالتك: حقول، قوالب طباعة، عملة، ضرائب، شعارات، قواعد عمل وطرق حساب. <b>لا شيء ثابت</b> إن احتجت تغييره.</p>
+      </article>
+    </div>
+
+    <div class="callout reveal">
+      <div>
+        <h3>أسعار اشتراكات ثابتة وشفافة</h3>
+        <p>الأسعار محددة بوضوح في صفحة الاشتراكات في إعدادات البرنامج، مع باقات تناسب مختلف الميزانيات من 7 أيام إلى مدى الحياة. اختر الباقة المناسبة لوكالتك مباشرة.</p>
+      </div>
+      <a class="btn btn--lg" href="#pricing" rel="noopener">راجع الاشتراكات</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section section--alt" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> ما يفعله البرنامج</span>
+      <h2>مزايا صُممت لسرعة العمل اليومي</h2>
+      <p>لا حقول زائدة ولا خطوات مخفية. كل شاشة تنهي مهمة كاملة، من المكتب إلى هاتف الموظف.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">description</span></div>
+        <h3>عقود وفواتير جاهزة للطباعة</h3>
+        <p>قالب عربي وفرنسي، ترقيم متسلسل لا يتكرر (عقد + فاتورة مرتبطان)، حساب تلقائي للإضافات والضريبة والضمان، وتقسيم الدفعات: مدفوع، مسجل، متبقٍ.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">calendar_month</span></div>
+        <h3>مخطط أسطول زمني</h3>
+        <p>جدول زمني لـ 14 يومًا لكل سيارة: كراء، صيانة، تنظيف، تأخر. اسحب الحجز إلى سيارة أو تاريخ آخر، والتعارض يُرفض فورًا مع سبب واضح.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">photo_camera</span></div>
+        <h3>معاينة تسليم واسترجاع</h3>
+        <p>مخطط سيارة تفاعلي لتحديد كل ضرر مع شدته، عداد الكيلومترات، مستوى الوقود بالصور، ثم محضر PDF موقّع. مقارنة تلقائية بين التسليم والاسترجاع.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">bar_chart</span></div>
+        <h3>تقارير مالية قابلة للتصدير</h3>
+        <p>مداخيل 12 شهرًا، مردودية كل سيارة، نسبة استغلال الأسطول، متوسط مدة الكراء، ومصادر المداخيل. تصدير Excel (.xlsx) وCSV وطباعة PDF جاهزة للبنك.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">gavel</span></div>
+        <h3>غرامات مرتبطة بالعقد</h3>
+        <p>سجّل المخالفة واربطها تلقائيًا بالعقد والزبون والسيارة، ثم تُضاف إلى الفاتورة الرسمية. الحالات: في الانتظار، مفوترة، محصّلة.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">build</span></div>
+        <h3>صيانة بدورة كاملة</h3>
+        <p>انتظار ← قيد الإنجاز ← مكتمل، مع التكلفة والتقدم والفني. تنبيه بالكيلومتراج قبل استحقاق الصيانة، وتصفير العداد بعد الإنجاز.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">search</span></div>
+        <h3>بحث شامل فوري</h3>
+        <p>اضغط <bdi>Ctrl + K</bdi> من أي شاشة: ابحث في الصفحات والسيارات والزبائن والعقود، وانتقل بنقرة واحدة.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">backup</span></div>
+        <h3>نسخ احتياطي واستعادة</h3>
+        <p>ملف JSON واحد يضم البيانات والصور. معاينة إحصائية قبل الاستعادة، وحفظ تلقائي لنسخة <bdi>.bak</bdi> عند كل تعديل.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">smartphone</span></div>
+        <h3>صور السيارة من الهاتف</h3>
+        <p>افتح وضع الهاتف، امسح رمز QR، والتقط الصور من هاتفك على شبكة الواي فاي. بلا تطبيق إضافي وبلا كابل.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">star</span></div>
+        <h3>تصنيف الزبناء</h3>
+        <p>عادي، VIP، أو قائمة سوداء مع سبب. التصنيف يظهر في العقد ويحذّر الموظف قبل تأكيد الحجز.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">fact_check</span></div>
+        <h3>التحقق من الوثائق</h3>
+        <p>بصمة على العقد والفاتورة وملصق QR. امسح الورقة وتعرف فورًا: أصلية، معدّلة، أو غير موجودة في السجل.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">groups</span></div>
+        <h3>فريق بأدوار واضحة</h3>
+        <p>مدير الوكالة، حجوزات، أسطول، محاسبة. سبع صلاحيات تُمنح لكل عضو على حدة، مع سجل نشاط لكل عملية حساسة.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">report</span></div>
+        <h3>زر SOS للملاحظات</h3>
+        <p>مشكلة أو اقتراح؟ زر واحد يرسل ملاحظتك إلى المطوّر مع معلومات الجهاز. تُحفظ محليًا إذا انقطع الإنترنت وتُرسل لاحقًا.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">share</span></div>
+        <h3>مشاركة عبر 11 منصة عالمية</h3>
+        <p>صفحة «مشاركة» في الإعدادات: واتساب، تيليغرام، فيسبوك، X، لينكدإن، ثريدز، ريديت، LINE، Gmail، Outlook والبريد — لكل منصة أيقونتها الخاصة، مع بطاقة دعوة QR قابلة للتحميل.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">table_view</span></div>
+        <h3>Excel أصلي واستيراد مرن</h3>
+        <p>تصدير كل التقارير إلى ملفات Excel حقيقية <bdi>.xlsx</bdi> منظمة، واستيراد الزبناء من Excel وCSV وvCard بأي ترتيب للأعمدة مع كشف الصفوف الخاطئة قبل الحفظ.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">article</span></div>
+        <h3>خمسة قوالب للوثائق</h3>
+        <p>كلاسيكي، رسمي، عصري، مضغوط، وقالب «شعار بالوسط» الذي يرفع شعار الوكالة ويوسّطه تلقائيًا في ترويسة العقود والفواتير.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">badge</span></div>
+        <h3>صور البطاقة والرخصة من الوجهين</h3>
+        <p>احفظ صورة البطاقة الوطنية ورخصة السياقة من الأمام والخلف داخل ملف الزبون، وتبقى متزامنة مع التخزين السحابي.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">directions_car</span></div>
+        <h3>كتالوج 113 ماركة و1275 طرازًا</h3>
+        <p>صور ومواصفات وسنوات صنع من 2014 فما فوق، مع قائمة مدن المغرب مرتبة حسب الجهات، والبحث برقم الهيكل VIN ومنع تكرار اللوحة أو الرقم التسلسلي.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">send</span></div>
+        <h3>تقرير واتساب لصاحب الوكالة</h3>
+        <p>ملخص دوري للمداخيل والعقود والتنبيهات، يُرسل إلى صاحب الوكالة عبر رسالة واتساب جاهزة تُختار من قائمة منسدلة دون كتابة أي رقم.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">offline_bolt</span></div>
+        <h3>حماية من انقطاع الكهرباء</h3>
+        <p>كتابة فورية على القرص (fsync)، نسخ استرداد متعددة، ومنع استبدال البيانات المحلية بنسخة سحابية أقدم.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">admin_panel_settings</span></div>
+        <h3>لوحة إدارة المنصة</h3>
+        <p>صفحة مستقلة للمطوّر: الوكالات، الأجهزة المرتبطة، أكواد التفعيل، طلبات الدفع، سجل النشاط وملاحظات SOS مع تعديل الحالة.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREENS ============ -->
+<section class="section" id="screens">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> صور من البرنامج نفسه</span>
+      <h2>هذه ليست رسومات. هذه شاشات حقيقية.</h2>
+      <p>أكثر من 50 لقطة مأخوذة من نسخة CarFlow 6.1.1 تعمل الآن ببيانات وكالة تجريبية كاملة، بالعربية وبالفرنسية. اضغط أي صورة لتكبيرها، وتنقّل بين الصور بلوحة المفاتيح.</p>
+    </div>
+
+    <div class="gallery">
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الحجوزات والعقود</span></div>
+        <a href="assets/app-03-bookings.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-03-bookings.png" loading="lazy" width="1440" height="900" alt="شاشة الحجوزات: حالات العقود، المبالغ المدفوعة والمتبقية، تصدير، عرض جدول أو بطاقات" /></a>
+        <figcaption>حالات واضحة لكل عقد: سارية، مؤكدة، منتهية، متأخرة. المدفوع والمتبقي أمامك دون فتح العقد.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">مخطط الأسطول</span></div>
+        <a href="assets/app-02-fleet.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-02-fleet.png" loading="lazy" width="1440" height="900" alt="مخطط أسطول زمني لـ 14 يومًا مع الحجوزات والصيانة والسحب والإفلات" /></a>
+        <figcaption>14 يومًا في شاشة واحدة، مع اقتراح سيارة متاحة وزر إرسال عرض كراء عبر واتساب.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">تعديل ومتابعة العقد</span></div>
+        <a href="assets/app-12-contract.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-12-contract.png" loading="lazy" width="1440" height="900" alt="صفحة العقد: ست خطوات، بيانات الزبون، إرفاق الوثائق، ملخص السعر والضمان" /></a>
+        <figcaption>ست خطوات: الزبون، السيارة، المدة والسعر، الضمان، المعاينة، التوقيع. الطباعة وواتساب من نفس الصفحة.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">فاتورة رسمية</span></div>
+        <a href="assets/app-13-invoice.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-13-invoice.png" loading="lazy" width="1440" height="900" alt="معاينة فاتورة رسمية عربية وفرنسية مع الضريبة والدفعات والضمان" /></a>
+        <figcaption>فاتورة ثنائية اللغة مع رقم العقد، الضريبة، الدفعات، والضمان. جاهزة للطباعة أو PDF.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">معاينة السيارة</span></div>
+        <a href="assets/app-14-inspection.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-14-inspection.png" loading="lazy" width="1440" height="900" alt="شاشة معاينة السيارة عند التسليم: مخطط الأضرار، العدّاد، الوقود، وصور من الهاتف" /></a>
+        <figcaption>مخطط الأضرار، العداد، الوقود، وصور من الهاتف. الملف يُطبع PDF ويُرفق بالعقد.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">التقارير</span></div>
+        <a href="assets/app-08-reports.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-08-reports.png" loading="lazy" width="1440" height="900" alt="تقارير المداخيل: مداخيل 12 شهرًا، مصادر المداخيل، تكلفة الصيانة، استغلال الأسطول" /></a>
+        <figcaption>مداخيل 12 شهرًا، مصادر المداخيل، تكلفة الصيانة، ومردودية كل سيارة — بلا معادلات.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="gallery-title reveal">لوحة القيادة والعمليات اليومية</h3>
+    <div class="gallery">
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">لوحة القيادة</span></div>
+        <a href="assets/app-15-dashboard.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-15-dashboard.png" loading="lazy" width="1500" height="950" alt="لوحة قيادة CarFlow ببيانات وكالة كاملة: المداخيل، حالة الأسطول، إرجاعات اليوم وتنبيهات المتابعة" /></a>
+        <figcaption>صورة اليوم في سطر واحد: المداخيل، حالة الأسطول، إرجاعات اليوم، والتنبيهات التي تحتاج تدخلك.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">التنبيهات</span></div>
+        <a href="assets/app-16-notifications.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-16-notifications.png" loading="lazy" width="1500" height="950" alt="صفحة التنبيهات: تأمين ينتهي، فحص تقني متأخر، صيانة مستحقة، عقد متأخر الإرجاع ومخالفات جديدة" /></a>
+        <figcaption>تأمين ينتهي، فحص تقني متأخر، صيانة مستحقة، وعقد تأخر إرجاعه — كلها في قائمة واحدة.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">مخطط الأسطول الزمني</span></div>
+        <a href="assets/app-17-fleet.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-17-fleet.png" loading="lazy" width="1500" height="950" alt="مخطط الأسطول لـ 14 يومًا: حجوزات وصيانة لكل سيارة، مع اقتراح سيارة متاحة وسعرها" /></a>
+        <figcaption>14 يومًا لكل سيارة في شاشة واحدة. الصيانة والحجوزات لا تتقاطعان، والتعارض يظهر فورًا.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">قائمة العقود</span></div>
+        <a href="assets/app-35-bookings-list.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-35-bookings-list.png" loading="lazy" width="1500" height="950" alt="قائمة العقود: عقد سارٍ، مؤكد، منتهٍ، متأخر وملغى، مع المدة والمبلغ المدفوع والمتبقي" /></a>
+        <figcaption>عشرة عقود بحالاتها: سارٍ، مؤكد، منتهٍ، متأخر وملغى. المدفوع والمتبقي أمامك دون فتح العقد.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="gallery-title reveal">العقود: الإنشاء والتعديل والمعاينة</h3>
+    <div class="gallery">
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">عقد جديد</span></div>
+        <a href="assets/app-19-contract-new.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-19-contract-new.png" loading="lazy" width="1500" height="950" alt="إنشاء عقد جديد: اختيار الزبون، بيانات الهوية والرخصة، وإرفاق صور الوثائق من الهاتف" /></a>
+        <figcaption>ست خطوات واضحة. تبدأ بالزبون ووثائقه، وتنتهي بالتوقيع والطباعة أو الإرسال عبر واتساب.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">عقد جديد — المدة والسعر</span></div>
+        <a href="assets/app-21-contract-price.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-21-contract-price.png" loading="lazy" width="1500" height="950" alt="خطوة المدة والسعر في العقد الجديد: السيارة، التواريخ، السعر اليومي، الضريبة والضمان" /></a>
+        <figcaption>السيارة والتواريخ والسعر والضمان. المجموع والمتبقي يتحدثان تلقائيًا مع كل تعديل.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">تعديل عقد سارٍ</span></div>
+        <a href="assets/app-36-contract-existing.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-36-contract-existing.png" loading="lazy" width="1500" height="950" alt="فتح عقد موجود للتعديل: الخطوات المنجزة، ملخص السعر والضمان، وتنبيه رخصة الزبون المنتهية" /></a>
+        <figcaption>عقد موجود يُفتح للتعديل. البرنامج ينبهك أن رخصة الزبون تنتهي قبل تاريخ الإرجاع.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">معاينة العقد PDF</span></div>
+        <a href="assets/app-38-contract-pdf-preview.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-38-contract-pdf-preview.png" loading="lazy" width="1500" height="950" alt="معاينة عقد الكراء قبل الطباعة: بيانات الوكالة والزبون والسيارة والمبالغ والتوقيع" /></a>
+        <figcaption>معاينة العقد قبل الطباعة. نفس الورقة تخرج PDF أو تُرسل عبر واتساب.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">معاينة الفاتورة</span></div>
+        <a href="assets/app-37-invoice-preview.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-37-invoice-preview.png" loading="lazy" width="1500" height="950" alt="معاينة فاتورة رسمية: المجموع قبل الضريبة، الضريبة، الضمان، الرسم الطابع ورمز QR" /></a>
+        <figcaption>فاتورة ثنائية اللغة: الضريبة، الضمان، ورمز QR للتحقق من أصل الورقة.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">مكان تغيير العقود</span></div>
+        <a href="assets/app-23-settings-documents.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-23-settings-documents.png" loading="lazy" width="1500" height="950" alt="إعدادات الكراء والوثائق: اختيار قالب العقد، لغة العقد، الشرط النصي والضمان" /></a>
+        <figcaption>من هنا تغيّر شكل العقد: القالب، اللغة، والترويسة. كل تعديل يُحفظ ويُطبَّق على العقود الجديدة.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">المعاينة الحية للعقد</span></div>
+        <a href="assets/app-24-settings-contract-preview.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-24-settings-contract-preview.png" loading="lazy" width="1500" height="950" alt="معاينة حية للعقد الرسمي داخل الإعدادات: ترويسة الوكالة، بيانات السيارة والزبون والمبالغ" /></a>
+        <figcaption>معاينة حية داخل الإعدادات. تغيّر القالب أو اللغة فترى النتيجة قبل حفظ أي شيء.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">معاينة السيارة</span></div>
+        <a href="assets/app-39-inspection.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-39-inspection.png" loading="lazy" width="1500" height="950" alt="محضر معاينة السيارة عند التسليم: مخطط الأضرار، قراءة العداد، مستوى الوقود وصور من الهاتف" /></a>
+        <figcaption>مخطط أضرار تفاعلي، العداد، الوقود، وصور. المحضر يُحفظ مع العقد ويُطبع PDF.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="gallery-title reveal">كاتالوغ السيارات والصورة التلقائية</h3>
+    <div class="gallery">
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">كاتالوغ السيارات</span></div>
+        <a href="assets/app-25-settings-catalog.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-25-settings-catalog.png" loading="lazy" width="1500" height="950" alt="كاتالوغ السيارات داخل الإعدادات: مئات الماركات والموديلات الجاهزة مع بحث وتصفية حسب المنطقة" /></a>
+        <figcaption>كاتالوغ جاهز بأكثر من مئة ماركة وأكثر من ألف موديل. تختار سيارات وكالتك مرة واحدة، فتصبح قائمة جاهزة.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">ماركة مفتوحة وموديلاتها</span></div>
+        <a href="assets/app-26-settings-catalog-models.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-26-settings-catalog-models.png" loading="lazy" width="1500" height="950" alt="ماركة مفتوحة في الكاتالوغ تعرض موديلاتها مع سنوات الإنتاج، لإضافتها بنقرة" /></a>
+        <figcaption>تفتح الماركة فتظهر موديلاتها وسنواتها. أضف السيارة بنقرة واحدة دون كتابة أي اسم.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">إضافة سيارة جديدة</span></div>
+        <a href="assets/app-28-car-new.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-28-car-new.png" loading="lazy" width="1500" height="950" alt="نموذج إضافة سيارة جديدة: الاسم واللوحة والهيكل والسعر والعداد والوثائق" /></a>
+        <figcaption>نموذج واحد لكل ما تحتاجه: اللوحة، الهيكل، السعر، العداد، التأمين والفحص التقني.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">اختيار الموديل والصورة التلقائية</span></div>
+        <a href="assets/app-29-car-catalog-picker.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-29-car-catalog-picker.png" loading="lazy" width="1500" height="950" alt="اختيار موديل من سيارات الوكالة داخل نموذج الإضافة، مع صورة السيارة التي تُضاف تلقائيًا" /></a>
+        <figcaption>اكتب اسم الموديل أو اختره من القائمة، فتظهر صورة السيارة تلقائيًا دون رفع أي ملف.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">تفاصيل السيارة</span></div>
+        <a href="assets/app-40-car-detail.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-40-car-detail.png" loading="lazy" width="1500" height="950" alt="نافذة تفاصيل السيارة: الصورة المحفوظة، زر صورة تلقائية، والبيانات الكاملة" /></a>
+        <figcaption>ملف السيارة كاملًا. زر «صورة تلقائية» يجلب صورة واضحة، ويمكنك أيضًا التقاطها من الهاتف.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">بطاقات الأسطول</span></div>
+        <a href="assets/app-27-cars.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-27-cars.png" loading="lazy" width="1500" height="950" alt="صفحة السيارات: بطاقات الأسطول مع الحالة والسعر وقراءة العداد والإضافات" /></a>
+        <figcaption>ثماني سيارات في البطاقات: الحالة، السعر، العداد، والتنبيه إن كان التأمين أو الصيانة متأخرة.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="gallery-title reveal">الزبناء والمالية والإعدادات</h3>
+    <div class="gallery">
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الزبناء</span></div>
+        <a href="assets/app-30-clients.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-30-clients.png" loading="lazy" width="1500" height="950" alt="صفحة الزبناء: ملفات كاملة، تصنيف عادي وVIP وقائمة سوداء، واستيراد من Excel وCSV وvCard" /></a>
+        <figcaption>ملفات الزبناء كاملة: الهوية، الرخصة، التصنيف، وما ينقص من وثائق قبل التوقيع.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">المخالفات</span></div>
+        <a href="assets/app-31-fines.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-31-fines.png" loading="lazy" width="1500" height="950" alt="صفحة المخالفات: المراجع والمبالغ والحالات، مع ربط المخالفة بالعقد والزبون والسيارة" /></a>
+        <figcaption>كل مخالفة مرتبطة بالسيارة والعقد والزبون. تُفوتَر داخل الفاتورة بدل ورقة منفصلة.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الصيانة</span></div>
+        <a href="assets/app-32-maintenance.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-32-maintenance.png" loading="lazy" width="1500" height="950" alt="لوحة الصيانة بثلاث حالات: انتظار، قيد التنفيذ، ومكتمل، مع التكلفة والتقدم" /></a>
+        <figcaption>انتظار، قيد التنفيذ، مكتمل. التكلفة والتقدم واضحان، والعداد يُصفَّر عند الإتمام.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">التقارير</span></div>
+        <a href="assets/app-33-reports.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-33-reports.png" loading="lazy" width="1500" height="950" alt="صفحة التقارير: المداخيل، مردودية كل سيارة، تكلفة الصيانة ونسبة استغلال الأسطول" /></a>
+        <figcaption>مداخيل الفترة، مردودية كل سيارة، تكلفة الصيانة، ونسبة الاستغلال — جاهزة للتصدير.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">التحقق من الوثائق</span></div>
+        <a href="assets/app-34-verify.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-34-verify.png" loading="lazy" width="1500" height="950" alt="صفحة التحقق من الوثائق: إدخال بصمة أو مسح رمز QR للتأكد من أصل العقد أو الفاتورة" /></a>
+        <figcaption>امسح رمز QR أو أدخل البصمة، وتعرف فورًا: ورقة أصلية، معدّلة، أو غير موجودة في السجل.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الملاحظات — SOS</span></div>
+        <a href="assets/app-41-sos.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-41-sos.png" loading="lazy" width="1500" height="950" alt="نافذة إرسال ملاحظة أو شكوى: نوع المشكلة وصندوق الملاحظة والبريد الاختياري" /></a>
+        <figcaption>زر SOS يفتح نافذة قصيرة: نوع المشكلة، ملاحظتك، ثم إرسال مباشر إلى المطوّر.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الإعدادات — المظهر</span></div>
+        <a href="assets/app-22-settings-appearance.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-22-settings-appearance.png" loading="lazy" width="1500" height="950" alt="إعدادات اللغة والمظهر: الوضع الفاتح، الوضع الليلي، مظهر ويندوز XP والمظهر الكلاسيكي القديم" /></a>
+        <figcaption>من هنا تبدّل اللغة والمظهر. أربعة مظاهر جاهزة، ومنها مظهر ويندوز XP.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="gallery-title reveal">الواجهة بالفرنسية</h3>
+    <p class="gallery-intro reveal">البرنامج يعمل بالفرنسية أيضًا. هذه خمس لقطات من النسخة الفرنسية بنفس البيانات. تبدّل اللغة من زر AR/FR في الأعلى.</p>
+    <div class="gallery">
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">لوحة القيادة — FR</span></div>
+        <a href="assets/fr-01-dashboard.png" data-zoom><img decoding="async" class="shot__img" src="assets/fr-01-dashboard.png" loading="lazy" width="1440" height="900" alt="لوحة القيادة بالفرنسية: مداخيل الشهر، حالة الأسطول، إرجاعات اليوم والتنبيهات" /></a>
+        <figcaption>نفس لوحة القيادة، لكن كل النصوص بالفرنسية: المداخيل، حالة الأسطول، والتنبيهات.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">العقود — FR</span></div>
+        <a href="assets/fr-02-contracts.png" data-zoom><img decoding="async" class="shot__img" src="assets/fr-02-contracts.png" loading="lazy" width="1440" height="900" alt="قائمة العقود بالفرنسية: الحالات، المدة، المبلغ المدفوع والمتبقي" /></a>
+        <figcaption>قائمة العقود بالفرنسية: الحالات، المدة، والمبلغ المدفوع والمتبقي.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">العقد — FR</span></div>
+        <a href="assets/fr-03-contract.png" data-zoom><img decoding="async" class="shot__img" src="assets/fr-03-contract.png" loading="lazy" width="1440" height="900" alt="صفحة العقد بالفرنسية: الخطوات، بيانات الزبون، الملخص المالي وأزرار الطباعة" /></a>
+        <figcaption>صفحة العقد بالفرنسية: الخطوات، بيانات الزبون، والملخص المالي.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">السيارات — FR</span></div>
+        <a href="assets/fr-04-vehicles.png" data-zoom><img decoding="async" class="shot__img" src="assets/fr-04-vehicles.png" loading="lazy" width="1440" height="900" alt="بطاقات السيارات بالفرنسية: الحالة، العداد، الوقود، السعر وزر الحجز" /></a>
+        <figcaption>بطاقات السيارات بالفرنسية: الحالة، العداد، الوقود، والسعر.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">التقارير — FR</span></div>
+        <a href="assets/fr-05-reports.png" data-zoom><img decoding="async" class="shot__img" src="assets/fr-05-reports.png" loading="lazy" width="1440" height="900" alt="تقارير المداخيل بالفرنسية: مداخيل 12 شهرًا، مصادر الحجوزات وتصدير PDF" /></a>
+        <figcaption>تقارير المداخيل بالفرنسية، جاهزة للتصدير إلى PDF.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIDDEN FEATURES ============ -->
+<section class="section section--alt" id="hidden">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> مميزات خفية</span>
+      <h2>تفاصيل صغيرة تُستخدم كل يوم</h2>
+      <p>لا تظهر في أي قائمة، لكنها الفرق بين برنامج يُستعمل وآخر يُغلق بعد أسبوع.</p>
+    </div>
+
+    <div class="grid grid--2">
+      <article class="card reveal">
+        <h3>تسجيل العقد في 20 ثانية</h3>
+        <p>اختر الزبون بكتابة حرفين أو برقم الهاتف، والسيارة تعرض سعرها وحالتها. البرنامج يحذرك إن كان الزبون في القائمة السوداء أو السيارة محجوزة.</p>
+      </article>
+      <article class="card reveal">
+        <h3>إرسال العقد عبر واتساب</h3>
+        <p>زر واحد يفتح واتساب برسالة جاهزة تحتوي ملخص العقد ورابط الصورة. بلا كتابة يدوية وبلا أخطاء في الأرقام.</p>
+      </article>
+      <article class="card reveal">
+        <h3>عرض كراء جاهز من المخطط</h3>
+        <p>إذا كانت سيارة متاحة، يعرض البرنامج سعرها اليومي وزرًا لإرسال عرض فوري للزبون على واتساب.</p>
+      </article>
+      <article class="card reveal">
+        <h3>تنبيهات قبل الأوان</h3>
+        <p>تأمين ينتهي قريبًا، فحص تقني متأخر، صيانة مستحقة، عقد تأخر إرجاعه. كل تنبيه مرتبط بالسيارة ويفتح ملفها بنقرة.</p>
+      </article>
+      <article class="card reveal">
+        <h3>فروق الاسترجاع تُحسب وحدها</h3>
+        <p>المعاينة تقارن التسليم بالاسترجاع: أضرار جديدة، فرق الكيلومترات، فرق الوقود. تظهر في المحضر ويمكن تحويلها إلى مبلغ.</p>
+      </article>
+      <article class="card reveal">
+        <h3>ضمان بحالات متعددة</h3>
+        <p>مسترد، محتجز، مستعمل جزئيًا أو كليًا مقابل ضرر. حالة الضمان محفوظة مع العقد وتظهر في الفاتورة.</p>
+      </article>
+      <article class="card reveal">
+        <h3>قفل الشاشة برمز PIN</h3>
+        <p>إذا ترك الموظف الجهاز، يقفل البرنامج الشاشة برمز. البيانات لا تظهر ولا تُعدَّل حتى يُدخل الرمز.</p>
+      </article>
+      <article class="card reveal">
+        <h3>سجل نشاط كامل</h3>
+        <p>من حذف عقدًا؟ من عدّل السعر؟ السجل يحفظ العملية والمستخدم والوقت، ويساعدك على تتبع الأخطاء.</p>
+      </article>
+      <article class="card reveal">
+        <h3>استيراد الزبناء من Excel وCSV وvCard</h3>
+        <p>انقل دفتر زبنائك من إكسل أو CSV أو بطاقات جهات الاتصال في دقائق، بأي ترتيب للأعمدة، مع كشف الصفوف الخاطئة قبل الحفظ.</p>
+      </article>
+      <article class="card reveal">
+        <h3>بيانات صالحة للطباعة</h3>
+        <p>شعار الوكالة، العنوان، الهاتف، رقم ICE والضريبة. كل ورقة تخرج باسم وكالتك وبمقاس A4 مضبوط.</p>
+      </article>
+      <article class="card reveal">
+        <h3>تخصيص لوحة القيادة</h3>
+        <p>رتّب الأقسام وأخفِ ما لا تحتاجه. كل مستخدم يرى لوحة تناسب دوره وسلطته.</p>
+      </article>
+      <article class="card reveal">
+        <h3>يعمل بلا شبكة</h3>
+        <p>كل شيء محلي: العقد، الصور، التقارير. لا يظهر «لا يوجد اتصال» ولا ينتظر الخادم. والربط السحابي اختياري تمامًا.</p>
+      </article>
+      <article class="card reveal">
+        <h3>وضع متجر التطبيقات القديم</h3>
+        <p>أربعة مظاهر جاهزة: فاتح، داكن زيتي، كلاسيكي قديم بسيط، ومظهر XP-ستايل للأجهزة الضعيفة أو الأذواق القديمة.</p>
+      </article>
+      <article class="card reveal">
+        <h3>دعم عربي وفرنسي كامل</h3>
+        <p>الواجهة كلها باللغتين، مع اتجاه صحيح وخطوط محلية تعمل بدون إنترنت. بدّل لغة البرنامج والأوراق المطبوعة.</p>
+      </article>
+      <article class="card reveal">
+        <h3>سير عمل الوثائق</h3>
+        <p>إرفاق صورة البطاقة الوطنية والرخصة من الهاتف، وعلامة واضحة لما ينقص قبل توقيع العقد.</p>
+      </article>
+      <article class="card reveal">
+        <h3>حماية من الأخطاء</h3>
+        <p>لا يُحذف عقد جارٍ بالخطأ، ولا يُكرَّر رقم فاتورة، ولا تُحجز سيارة مرتين. البرنامج يرفض العملية ويشرح السبب.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUSTOMIZATION ============ -->
+<section class="section" id="custom">
+  <div class="wrap">
+    <div class="split">
+      <div class="split__copy reveal">
+        <span class="eyebrow"><span class="dot"></span> على مقاس وكالتك</span>
+        <h2>البرنامج يُخصَّص بالكامل حسب الحاجة والرغبة</h2>
+        <p>كل وكالة تعمل بطريقتها. لذلك لا نجبرك على طريقة واحدة: نعدّل البرنامج حسب عملك، لا العكس.</p>
+        <ul class="feature-list">
+          <li><span class="material-icons" aria-hidden="true">check_circle</span><span><b>قوالب الطباعة:</b> شعارك، ترويسة، توقيع، شروط، ومقاس ورق.</span></li>
+          <li><span class="material-icons" aria-hidden="true">check_circle</span><span><b>العملة والضرائب:</b> درهم، يورو أو غيرها، ونسبة ضريبة ورسم طابع كما في بلدك.</span></li>
+          <li><span class="material-icons" aria-hidden="true">check_circle</span><span><b>الحقول والقواعد:</b> أضف حقولًا للملف، أو غيّر طريقة حساب السعر والضمان.</span></li>
+          <li><span class="material-icons" aria-hidden="true">check_circle</span><span><b>الأدوار:</b> صلاحيات لكل موظف على حدة، لا أدوار جاهزة فقط.</span></li>
+          <li><span class="material-icons" aria-hidden="true">check_circle</span><span><b>المظهر:</b> ألوان، وضع ليلي، كثافة العرض، ومظهر كلاسيكي للأجهزة الضعيفة.</span></li>
+          <li><span class="material-icons" aria-hidden="true">check_circle</span><span><b>اللغة:</b> عربي، فرنسي، أو إضافة لغة ثالثة عند الطلب.</span></li>
+        </ul>
+        <p style="margin-top:18px"><a class="btn" href="https://wa.me/212623422858" rel="noopener">اطلب تخصيصًا لوكالتك</a></p>
+      </div>
+      <div class="split__media reveal">
+        <figure class="shot">
+          <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الإعدادات — المظهر واللغة</span></div>
+          <a href="assets/app-11-settings.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-11-settings.png" loading="lazy" width="1440" height="900" alt="إعدادات CarFlow: اللغة، المظهر الفاتح والليلي والكلاسيكي، لون التمييز، وتخصيص لوحة القيادة" /></a>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULES ============ -->
+<section class="section section--alt" id="modules">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> وحدات النظام</span>
+      <h2>خمس عشرة وحدة تغطي دورة العمل كاملة</h2>
+      <p>إحدى عشرة شاشة في قائمة البرنامج، مع شاشات العقد والفاتورة والمعاينة، إضافة إلى المشاركة وإدارة المنصة. كل وحدة تعمل وحدها وتتبادل البيانات مع غيرها تلقائيًا.</p>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th style="width:190px">الوحدة</th><th>ما تقدّمه بالتفصيل</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>لوحة القيادة</strong></td><td>سيارات متاحة ومؤجرة، مداخيل الشهر واليوم، عقود تبدأ اليوم، مخالفات غير مفوترة، رسم مداخيل 12 يومًا، وقائمة تنبيهات قابلة للتنفيذ.</td></tr>
+          <tr><td><strong>التنبيهات</strong></td><td>كل ما يحتاج تدخلًا في مكان واحد: تأخير إرجاع، صيانة، تأمين، فحص تقني، مستحقات.</td></tr>
+          <tr><td><strong>مخطط الأسطول</strong></td><td>جدول 14 يومًا، سحب وإفلات، منع التعارض، عرض السعر وإرسال عرض كراء على واتساب.</td></tr>
+          <tr><td><strong>الحجوزات والعقود</strong></td><td>فلاتر بالحالة، عرض جدول أو بطاقات، تصدير، حالة التوقيع، المدفوع والمتبقي، إجراءات العقد.</td></tr>
+          <tr><td><strong>العقد والفاتورة</strong></td><td>ست خطوات، إرفاق وثائق، ملخص سعر وضمان، طباعة AR/FR، إرسال واتساب، فاتورة رسمية مستقلة.</td></tr>
+          <tr><td><strong>المعاينات</strong></td><td>محضر تسليم ومحضر استرجاع، مخطط أضرار، عداد، وقود، صور من الهاتف، مقارنة وPDF.</td></tr>
+          <tr><td><strong>السيارات</strong></td><td>بطاقة لكل سيارة: تسعير، تأمين، فحص تقني، كيلومتراج، صور، حالة الأسطول، وسجل الكراء — مع عرض جدول، بحث برقم الهيكل VIN وناقل الحركة، وملصق QR لكل سيارة.</td></tr>
+          <tr><td><strong>الزبناء</strong></td><td>ملف كامل: الهوية، الرخصة، الهاتف، المدينة، التصنيف، صور البطاقة والرخصة من الوجهين، الاستيراد من Excel وCSV وvCard، وسجل العقود.</td></tr>
+          <tr><td><strong>المخالفات</strong></td><td>تسجيل، ربط بالعقد، فوترة داخل الفاتورة، تحصيل، وتصدير.</td></tr>
+          <tr><td><strong>الصيانة</strong></td><td>حالات ثلاث، تكلفة، فني، تقدم، تنبيه الكيلومتراج، وتصفير العداد.</td></tr>
+          <tr><td><strong>التقارير</strong></td><td>مداخيل دورية، مصادر المداخيل، تكلفة الصيانة، مردودية كل سيارة، استغلال الأسطول، وتصدير Excel (.xlsx) وCSV وPDF.</td></tr>
+          <tr><td><strong>التحقق من الوثائق</strong></td><td>فحص بصمة العقد أو الفاتورة أو ملصق QR للتأكد من الأصل ومطابقة السجل.</td></tr>
+          <tr><td><strong>الإعدادات</strong></td><td>هوية الوكالة، العملة، الضريبة، اللغة، أربعة مظاهر، قوالب الوثائق، القفل برمز PIN، الفريق، النسخ الاحتياطي، والاشتراك.</td></tr>
+          <tr><td><strong>المشاركة</strong></td><td>إرسال دعوة CarFlow عبر 11 منصة عالمية بأيقونة خاصة لكل منصة، وتحويل الدعوة إلى بطاقة QR أو نسخ الرابط.</td></tr>
+          <tr><td><strong>إدارة المنصة</strong></td><td>الوكالات، الأجهزة المرتبطة، أكواد التفعيل، طلبات الدفع، سجل النشاط وملاحظات SOS.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="roles reveal" style="margin-top:26px">
+      <span class="role">مدير الوكالة</span>
+      <span class="role">مسؤول الحجوزات</span>
+      <span class="role">مسؤول الأسطول</span>
+      <span class="role">محاسبة</span>
+      <span class="role">7 صلاحيات قابلة للتخصيص</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECURITY ============ -->
+<section class="section" id="security">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> البيانات والأمان</span>
+      <h2>بياناتك ملكك، ومحمية</h2>
+      <p>الوضع المحلي لا يحتاج حسابًا ولا إنترنت. والوضع السحابي اختياري ويفصل بيانات كل وكالة.</p>
+    </div>
+
+    <div class="trust">
+      <div class="trust__item reveal">
+        <span class="material-icons" aria-hidden="true">lock</span>
+        <div><b>حفظ آمن وذري</b><span>كتابة عبر ملف مؤقت ونسخة <bdi>.bak</bdi> عند كل حفظ، فلا تفسد البيانات عند انقطاع مفاجئ.</span></div>
+      </div>
+      <div class="trust__item reveal">
+        <span class="material-icons" aria-hidden="true">security</span>
+        <div><b>عزل بين الوكالات</b><span>سياسات RLS ودوال محمية تضمن أن كل وكالة ترى بياناتها فقط.</span></div>
+      </div>
+      <div class="trust__item reveal">
+        <span class="material-icons" aria-hidden="true">sync</span>
+        <div><b>لا مفاتيح سرية في التطبيق</b><span>يُستخدم فقط المفتاح العام القابل للنشر. مفتاح الخدمة يبقى على السيرفر.</span></div>
+      </div>
+      <div class="trust__item reveal">
+        <span class="material-icons" aria-hidden="true">task_alt</span>
+        <div><b>فحص سلامة الملفات</b><span>بصمات موقّعة تُفحص عند التشغيل، وأي اختلاف يُسجَّل بدل إيقاف العمل.</span></div>
+      </div>
+      <div class="trust__item reveal">
+        <span class="material-icons" aria-hidden="true">description</span>
+        <div><b>نسخ احتياطي بيدك</b><span>تصدير واستعادة كاملة بصيغة JSON، مع معاينة قبل الكتابة.</span></div>
+      </div>
+      <div class="trust__item reveal">
+        <span class="material-icons" aria-hidden="true">credit_card</span>
+        <div><b>قفل وترخيص</b><span>قفل برمز PIN للشاشة، وأجهزة مرتبطة بترخيص الوكالة، وتجربة 3 أيام ثم كود تفعيل.</span></div>
+      </div>
+      <div class="trust__item reveal">
+        <span class="material-icons" aria-hidden="true">policy</span>
+        <div><b>ترخيص صارم</b><span>النسخة المثبتة تتوقف إذا تعذر التحقق من الترخيص، ولا يُقبل الترخيص على جهاز آخر.</span></div>
+      </div>
+      <div class="trust__item reveal">
+        <span class="material-icons" aria-hidden="true">bolt</span>
+        <div><b>حماية من انقطاع الكهرباء</b><span>كتابة فورية على القرص (fsync)، نسخ استرداد متعددة، ومنع استبدال البيانات المحلية بنسخة أقدم.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="section section--alt" id="compare">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> لماذا CarFlow</span>
+      <h2>بدل ملفات الإكسل والدفاتر</h2>
+      <p>نفس العمل، لكن بلا أخطاء نسخ ولا أوراق مفقودة ولا أسعار متضاربة.</p>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>المهمة</th><th>الإكسل والدفاتر</th><th>CarFlow</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>معرفة السيارة المتاحة</strong></td><td>بحث يدوي وتعارضات</td><td>مخطط زمني يرفض التعارض فورًا</td></tr>
+          <tr><td><strong>العقد والفاتورة</strong></td><td>قالب يُنسخ ويُعدّل</td><td>توليد تلقائي بترقيم لا يتكرر</td></tr>
+          <tr><td><strong>حالة السيارة</strong></td><td>ورقة أو صور في الهاتف</td><td>محضر بالصور والمخططات داخل الملف</td></tr>
+          <tr><td><strong>المخالفات</strong></td><td>تنسى الربط بالزبون</td><td>مرتبطة بالعقد وتُفوتر تلقائيًا</td></tr>
+          <tr><td><strong>التقارير</strong></td><td>معادلات تتعطل</td><td>جاهزة ومصدّرة بـ Excel (.xlsx) وCSV وPDF</td></tr>
+          <tr><td><strong>الدعوة والمشاركة</strong></td><td>رسائل تُنسخ يدويًا</td><td>11 منصة عالمية وبطاقة QR جاهزة</td></tr>
+          <tr><td><strong>حماية البيانات</strong></td><td>ملف واحد قابل للفقدان</td><td>نسخ .bak وصور، بصمات موقّعة، وترخيص صارم</td></tr>
+          <tr><td><strong>الفريق</strong></td><td>ملف واحد للجميع</td><td>أدوار وصلاحيات وسجل نشاط</td></tr>
+          <tr><td><strong>بدون إنترنت</strong></td><td>يعمل</td><td>يعمل، والسحابة اختيارية</td></tr>
+          <tr><td><strong>الدعم</strong></td><td>لا أحد</td><td>واتساب مباشر مجاني مدى الحياة</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> الاشتراكات</span>
+      <h2>أسعار ثابتة وشفافة تناسب ميزانيتك</h2>
+      <p>تتوفر باقات اشتراك مرنة تناسب مختلف الميزانيات واحتياجات الوكالات من الصغيرة إلى الكبيرة. اختر الباقة المناسبة لوكالتك مباشرة.</p>
+    </div>
+
+    <div class="grid grid--3 pricing-grid">
+      <article class="card pricing-card reveal">
+        <div class="pricing-badge">تجربة قصيرة</div>
+        <h3>باقة 7 أيام</h3>
+        <div class="pricing-price">49 <span>درهم</span></div>
+        <p class="pricing-desc">مثالية لتجربة البرنامج واختباره على بياناتك الحقيقية لمدة أسبوع.</p>
+        <ul class="pricing-features">
+          <li>جميع الوحدات مفتوحة</li>
+          <li>دعم فني مجاني</li>
+          <li>بدون حدود على السيارات</li>
+        </ul>
+        <a class="btn btn--ghost btn--full" href="#download">اختر الباقة</a>
+      </article>
+
+      <article class="card pricing-card reveal">
+        <div class="pricing-badge">باقة قصيرة</div>
+        <h3>باقة 15 يوم</h3>
+        <div class="pricing-price">89 <span>درهم</span></div>
+        <p class="pricing-desc">مناسبة للوكالات الموسمية أو عند الحاجة إلى فترة تجربة أطول بكل المزايا.</p>
+        <ul class="pricing-features">
+          <li>جميع الوحدات مفتوحة</li>
+          <li>دعم فني مجاني</li>
+          <li>بدون حدود على السيارات</li>
+        </ul>
+        <a class="btn btn--ghost btn--full" href="#download">اختر الباقة</a>
+      </article>
+
+      <article class="card pricing-card pricing-card--popular reveal">
+        <div class="pricing-badge pricing-badge--popular"><span class="material-icons" aria-hidden="true">star</span> الأكثر شعبية</div>
+        <h3>باقة 30 يوم</h3>
+        <div class="pricing-price">149 <span>درهم</span></div>
+        <p class="pricing-desc">الباقة الشهرية المثالية للوكالات التي تعمل بشكل مستمر.</p>
+        <ul class="pricing-features">
+          <li>جميع الوحدات مفتوحة</li>
+          <li>دعم فني مجاني مدى الحياة</li>
+          <li>تصدير تقارير Excel وPDF وCSV</li>
+          <li>تخصيص كامل للبرنامج</li>
+        </ul>
+        <a class="btn btn--full" href="#download">اختر الباقة</a>
+      </article>
+
+      <article class="card pricing-card reveal">
+        <div class="pricing-badge">مرونة شهرية</div>
+        <h3>باقة 90 يوم</h3>
+        <div class="pricing-price">390 <span>درهم</span></div>
+        <p class="pricing-desc">ربع سنوية بتوفير 13% مقارنة بالدفع الشهري.</p>
+        <ul class="pricing-features">
+          <li>جميع الوحدات مفتوحة</li>
+          <li>دعم فني مجاني مدى الحياة</li>
+          <li>نسخ احتياطي تلقائي</li>
+          <li>أولوية في الدعم</li>
+        </ul>
+        <a class="btn btn--ghost btn--full" href="#download">اختر الباقة</a>
+      </article>
+
+      <article class="card pricing-card reveal">
+        <div class="pricing-badge">توفير إضافي</div>
+        <h3>باقة 180 يوم</h3>
+        <div class="pricing-price">690 <span>درهم</span></div>
+        <p class="pricing-desc">نصف سنوية بتوفير 23% مقارنة بالدفع الشهري.</p>
+        <ul class="pricing-features">
+          <li>جميع الوحدات مفتوحة</li>
+          <li>دعم فني مجاني مدى الحياة</li>
+          <li>تخصيص متقدم</li>
+          <li>تدريب على الاستخدام</li>
+        </ul>
+        <a class="btn btn--ghost btn--full" href="#download">اختر الباقة</a>
+      </article>
+
+      <article class="card pricing-card reveal">
+        <div class="pricing-badge">أفضل قيمة سنوية</div>
+        <h3>باقة 365 يوم</h3>
+        <div class="pricing-price">1190 <span>درهم</span></div>
+        <p class="pricing-desc">سنوية بتوفير 33% مقارنة بالدفع الشهري.</p>
+        <ul class="pricing-features">
+          <li>جميع الوحدات مفتوحة</li>
+          <li>دعم فني مجاني مدى الحياة</li>
+          <li>تطويرات مجانية</li>
+          <li>استشارة مخصصة</li>
+        </ul>
+        <a class="btn btn--ghost btn--full" href="#download">اختر الباقة</a>
+      </article>
+
+      <article class="card pricing-card pricing-card--lifetime reveal">
+        <div class="pricing-badge pricing-badge--lifetime">استثمار طويل الأمد</div>
+        <div class="pricing-life__head">
+          <h3>باقة مدى الحياة</h3>
+          <div class="pricing-price">2490 <span>درهم</span></div>
+          <p class="pricing-desc">دفعة واحدة فقط، وتستفيد من البرنامج مدى الحياة بدون اشتراكات متكررة.</p>
+        </div>
+        <ul class="pricing-features">
+          <li>جميع الوحدات مفتوحة للأبد</li>
+          <li>دعم فني مجاني مدى الحياة</li>
+          <li>جميع التحديثات المستقبلية</li>
+          <li>تخصيص غير محدود</li>
+          <li>أولوية قصوى في الدعم</li>
+        </ul>
+        <a class="btn btn--full" href="#download">اختر الباقة</a>
+      </article>
+
+      <article class="card pricing-card pricing-card--dev reveal" id="source">
+        <div class="pricing-badge pricing-badge--dev"><span class="material-icons" aria-hidden="true">code</span> للمطورين فقط</div>
+        <div class="pricing-life__head">
+          <h3>باقة السورس كود</h3>
+          <div class="pricing-price">حسب الطلب</div>
+          <p class="pricing-desc">ليست باقة للوكالات — هذه الباقة مخصصة للمطورين الذين يريدون كود CarFlow الكامل لتخصيصه أو دمجه في مشاريعهم.</p>
+        </div>
+        <ul class="pricing-features">
+          <li>السورس كود الكامل للبرنامج</li>
+          <li>سكربتات البناء والتثبيت وملفات الإعداد</li>
+          <li>توثيق بنية المشروع وأوامر التطوير</li>
+          <li>تعديل غير محدود على الكود حسب حاجتك</li>
+          <li>دعم المطوّر المباشر عبر واتساب</li>
+        </ul>
+        <a class="btn btn--full" href="https://wa.me/212623422858?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D8%B3%20%D9%83%D9%88%D8%AF%20%D9%84%D9%84%D9%85%D8%B7%D9%88%D8%B1%D9%8A%D9%86" target="_blank" rel="noopener"><span class="material-icons" aria-hidden="true">code</span> تواصل مع المطوّر للسورس كود</a>
+      </article>
+    </div>
+
+    <div class="callout reveal" style="margin-top: 32px;">
+      <div>
+        <h3>جميع الباقات تشمل</h3>
+        <p>3 أيام تجربة مجانية كاملة، دعم فني مجاني مدى الحياة، وتحديثات مجانية. لا توجد رسوم خفية أو التزامات طويلة الأمد.</p>
+      </div>
+      <a class="btn btn--lg" href="https://wa.me/212623422858" rel="noopener">استفسر عن الباقة المناسبة</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN ============ -->
+<section class="section section--alt" id="design">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> التصميم والمظهر</span>
+      <h2>هل أنت من عشاق البرامج الكلاسيكية؟</h2>
+      <p>أربعة مظاهر جاهزة: فاتح، داكن زيتي، كلاسيكي قديم بسيط بلا تأثيرات، ومظهر Windows XP-ستايل كامل — تناسب جميع الأذواق والأجهزة.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">light_mode</span></div>
+        <h3>فاتح</h3>
+        <p>تصميم عصري بألوان هادئة ومناسبة للعمل اليومي. واجهة نظيفة وسريعة مع دعم كامل للعربية والفرنسية.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">dark_mode</span></div>
+        <h3>داكن</h3>
+        <p>وضع داكن مريح للعين في البيئات ذات الإضاءة المنخفضة. يقلل الإجهاد البصري ويحسن التركيز أثناء العمل المسائي.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">settings_backup_restore</span></div>
+        <h3>كلاسيكي قديم</h3>
+        <p>واجهة رمادية بسيطة بزوايا مستقيمة وبلا ألوان أو تأثيرات، تشبه البرامج القديمة جدًا. الأخف على الأجهزة الضعيفة.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">desktop_windows</span></div>
+        <h3>كلاسيكي XP-ستايل</h3>
+        <p>مظهر كامل يشبه Windows XP: شريط عنوان أزرق، نوافذ وقوائم وأزرار كلاسيكية. مناسب للأجهزة الضعيفة أو لمحبي التصميمات القديمة.</p>
+      </article>
+    </div>
+
+    <h3 class="gallery-title reveal">نفس البرنامج، بمظهر كلاسيكي كامل</h3>
+    <p class="gallery-intro reveal">هذه الصور التُقطت من البرنامج وهو يعمل بمظهر Windows XP وبيانات وكالة واقعية: سيارات، زبائن، عقود، مخالفات وصيانة.</p>
+<div class="gallery">
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">لوحة القيادة — XP</span></div>
+        <a href="assets/app-xp-01-dashboard.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-01-dashboard.png" loading="lazy" width="1600" height="1000" alt="لوحة قيادة CarFlow بمظهر Windows XP: مؤشرات الأسطول والمداخيل والتنبيهات" /></a>
+        <figcaption>لوحة القيادة بمظهر XP: حالة الأسطول، المداخيل، التنبيهات والإجراءات السريعة.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">التنبيهات — XP</span></div>
+        <a href="assets/app-xp-02-notifications.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-02-notifications.png" loading="lazy" width="1600" height="1000" alt="صفحة التنبيهات بمظهر Windows XP" /></a>
+        <figcaption>التنبيهات مجمعة: تأمين منتهٍ، صيانة مستحقة، مخالفات جديدة وتنبيهات الحساب.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">مخطط الأسطول — XP</span></div>
+        <a href="assets/app-xp-03-fleet.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-03-fleet.png" loading="lazy" width="1600" height="1000" alt="مخطط أسطول زمني 14 يومًا بمظهر Windows XP" /></a>
+        <figcaption>مخطط الأسطول الزمني: الحجوزات والصيانة والسحب والإفلات في واجهة كلاسيكية.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الحجوزات والعقود — XP</span></div>
+        <a href="assets/app-xp-04-bookings.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-04-bookings.png" loading="lazy" width="1600" height="1000" alt="قائمة الحجوزات والعقود بمظهر Windows XP" /></a>
+        <figcaption>كل العقود بحالاتها: سارية، مؤكدة، متأخرة ومنتهية، مع المدفوع والمتبقي.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">عقد جديد — الخطوة الأولى</span></div>
+        <a href="assets/app-xp-05-contract-new.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-05-contract-new.png" loading="lazy" width="1600" height="1000" alt="إنشاء عقد جديد بمظهر Windows XP" /></a>
+        <figcaption>عقد جديد: اختيار الزبون والسيارة والمدة، مع تنبيهات فورية قبل الحفظ.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">عقد جديد — السعر والضمان</span></div>
+        <a href="assets/app-xp-06-contract-step2.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-06-contract-step2.png" loading="lazy" width="1600" height="1000" alt="خطوة السعر والضمان في العقد الجديد" /></a>
+        <figcaption>خطوات العقد المتسلسلة: السعر اليومي، الإضافات، الضريبة، الدفعات والضمان.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">عقد جديد — المعاينة والتوقيع</span></div>
+        <a href="assets/app-xp-07-contract-step3.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-07-contract-step3.png" loading="lazy" width="1600" height="1000" alt="خطوة المعاينة والتوقيع في العقد الجديد" /></a>
+        <figcaption>المعاينة، الوثائق، التوقيع، ثم الحفظ والطباعة أو الإرسال عبر واتساب.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">تعديل عقد موجود — XP</span></div>
+        <a href="assets/app-xp-08-contract-existing.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-08-contract-existing.png" loading="lazy" width="1600" height="1000" alt="فتح عقد موجود للتعديل بمظهر Windows XP" /></a>
+        <figcaption>فتح عقد موجود لمراجعته أو تعديله: الدفعات، المخالفات، المعاينة وسجل الحالة.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">السيارات — XP</span></div>
+        <a href="assets/app-xp-09-cars.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-09-cars.png" loading="lazy" width="1600" height="1000" alt="صفحة السيارات بمظهر Windows XP" /></a>
+        <figcaption>بطاقات الأسطول: الحالة، السعر، التأمين، الفحص التقني والكيلومترات.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">إضافة سيارة جديدة — XP</span></div>
+        <a href="assets/app-xp-10-car-create.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-10-car-create.png" loading="lazy" width="1600" height="1000" alt="نافذة إضافة سيارة جديدة بمظهر Windows XP" /></a>
+        <figcaption>إضافة سيارة جديدة مع اختيار الموديل والتسعير والوثائق من نموذج واحد.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">كاتالوغ السيارات الجاهز</span></div>
+        <a href="assets/app-xp-11-car-catalog.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-11-car-catalog.png" loading="lazy" width="1600" height="1000" alt="كاتالوغ سيارات جاهز داخل إضافة سيارة جديدة" /></a>
+        <figcaption>كاتالوغ ماركات وموديلات جاهز: اختر السيارة ويُملأ النموذج تلقائيًا دون إدخال يدوي.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الزبناء — XP</span></div>
+        <a href="assets/app-xp-12-clients.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-12-clients.png" loading="lazy" width="1600" height="1000" alt="صفحة الزبناء بمظهر Windows XP" /></a>
+        <figcaption>ملفات الزبائن: الهوية، الرخصة، التصنيف، الاستيراد من Excel وCSV وvCard، وسجل العقود.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">المخالفات — XP</span></div>
+        <a href="assets/app-xp-13-fines.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-13-fines.png" loading="lazy" width="1600" height="1000" alt="صفحة المخالفات بمظهر Windows XP" /></a>
+        <figcaption>المخالفات المرتبطة بالعقد والزبون والسيارة، مع حالات الفوترة والتحصيل.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الصيانة — XP</span></div>
+        <a href="assets/app-xp-14-maintenance.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-14-maintenance.png" loading="lazy" width="1600" height="1000" alt="صفحة الصيانة بمظهر Windows XP" /></a>
+        <figcaption>الصيانة بدورة كاملة: انتظار، قيد التنفيذ، مكتمل، مع التكلفة والفني والتنبيهات.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">التقارير — XP</span></div>
+        <a href="assets/app-xp-15-reports.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-15-reports.png" loading="lazy" width="1600" height="1000" alt="صفحة التقارير بمظهر Windows XP" /></a>
+        <figcaption>التقارير المالية والتشغيلية: المداخيل، مردودية السيارات، الاستغلال والتصدير.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">التحقق من الوثائق — XP</span></div>
+        <a href="assets/app-xp-16-verify.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-16-verify.png" loading="lazy" width="1600" height="1000" alt="صفحة التحقق من الوثائق بمظهر Windows XP" /></a>
+        <figcaption>التحقق من العقود والفواتير وملصقات QR للتأكد من الأصل والمطابقة.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الإعدادات — XP</span></div>
+        <a href="assets/app-xp-17-settings.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-17-settings.png" loading="lazy" width="1600" height="1000" alt="صفحة الإعدادات بمظهر Windows XP" /></a>
+        <figcaption>الإعدادات: المظهر، اللغة، الوكالة، الاشتراك، النسخ الاحتياطي والأمان.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">الكراء والوثائق — معاينة حية</span></div>
+        <a href="assets/app-xp-19-settings-documents.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-19-settings-documents.png" loading="lazy" width="1600" height="1000" alt="معاينة حية لوثيقة العقد في الإعدادات" /></a>
+        <figcaption>معاينة حية للعقد الرسمي أثناء تغيير القالب أو اللغة أو ترويسة الوكالة.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">اختيار مظهر Windows XP</span></div>
+        <a href="assets/app-xp-20-settings-appearance.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-20-settings-appearance.png" loading="lazy" width="1500" height="950" alt="إعدادات المظهر ومظهر ويندوز XP محدد: شريط عنوان أزرق ونوافذ فضية وأزرار كلاسيكية" /></a>
+        <figcaption>المظهر يُختار من الإعدادات. صورة واحدة تكفي ليتحول البرنامج كله إلى مظهر ويندوز XP.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">لوحة القيادة — XP</span></div>
+        <a href="assets/app-xp-21-dashboard.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-21-dashboard.png" loading="lazy" width="1500" height="950" alt="لوحة القيادة بمظهر Windows XP: شريط أزرق، مؤشرات الأسطول والمداخيل، وتنبيهات المتابعة" /></a>
+        <figcaption>نفس اللوحة ونفس البيانات، بمظهر ويندوز XP: شريط أزرق، نوافذ فضية، وأزرار كلاسيكية.</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="shot__bar"><div class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="shot__title">عقد جديد — XP</span></div>
+        <a href="assets/app-xp-22-contract-new.png" data-zoom><img decoding="async" class="shot__img" src="assets/app-xp-22-contract-new.png" loading="lazy" width="1500" height="950" alt="إنشاء عقد جديد بمظهر Windows XP: خطوات العقد، ملخص السعر، وبيانات الزبون والوثائق" /></a>
+        <figcaption>إنشاء العقد داخل المظهر الكلاسيكي: الخطوات، ملخص السعر، وبيانات الزبون في نفس المكان.</figcaption>
+      </figure>
+    </div>
+
+    <div class="callout reveal" style="margin-top: 32px;">
+      <div>
+        <h3>تبديل فوري بين المظاهر</h3>
+        <p>يمكن التبديل بين المظاهر مباشرة من إعدادات البرنامج، مع حفظ تفضيل المستخدم تلقائيًا. كل مظهر مصمم بعناية ليعمل بسلاسة على جميع الأجهزة.</p>
+      </div>
+      <a class="btn btn--lg" href="#screens">استعرض كل الشاشات</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<!-- ============ WHAT'S NEW ============ -->
+<section class="section section--alt" id="whatsnew">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> آخر إصدار · 6.1.1</span>
+      <h2>ما الجديد في CarFlow 6.1.1</h2>
+      <p>تحديث ديسمبر 2026: أيقونة خاصة لكل منصة مشاركة، حماية أقوى للترخيص، إصلاحات في شاشة التحقق، وتوثيق أوضح لكل المزايا.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">share</span></div>
+        <h3>أيقونة لكل منصة على حدة</h3>
+        <p>في «المشاركة عبر المنصات العالمية» أصبح لكل منصة شعارها الأصلي: واتساب، تيليغرام، فيسبوك، X، لينكدإن، ثريدز، ريديت، LINE، Gmail، Outlook والبريد.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">verified_user</span></div>
+        <h3>ترخيص يوقف العمل عند الشك</h3>
+        <p>النسخة المثبتة لم تعد تعمل إذا تعذر التحقق من الترخيص. تظهر شاشة «تعذر التحقق من الترخيص» مع زر إعادة المحاولة، ولا يُقبل الترخيص على جهاز آخر.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">desktop_windows</span></div>
+        <h3>الجيل السادس بمظهر كلاسيكي كامل</h3>
+        <p>مظهر Windows XP-ستايل بشريط عنوان ونوافذ وقوائم كلاسيكية، إلى جانب المظهر الفاتح والليلي الزيتي والكلاسيكي القديم. أربعة مظاهر في المجموع.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">table_view</span></div>
+        <h3>Excel أصلي واستيراد بأي ترتيب</h3>
+        <p>تقارير <bdi>.xlsx</bdi> حقيقية لكل الوحدات، واستيراد الزبناء من Excel وCSV وvCard حتى لو كانت الأعمدة بترتيب مختلف.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">fact_check</span></div>
+        <h3>كتالوج ورقم هيكل أدق</h3>
+        <p>113 ماركة و1275 طرازًا بسنوات الصنع، تحقق من رقم الهيكل VIN (17 خانة)، وتنبيه فوري عند تكرار اللوحة أو الرقم التسلسلي.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><span class="material-icons" aria-hidden="true">menu_book</span></div>
+        <h3>دليل وموقع محدثان</h3>
+        <p>سجل التحديثات داخل البرنامج يعرض 19 إصدارًا موثقًا من 1.0 إلى 6.1.1، يشرح كل منها المزايا الجديدة بطريقة عمل المستخدم.</p>
+      </article>
+    </div>
+
+    <div class="brands reveal">
+      <p class="brands__intro">كل هذه الماركات العالمية موجودة في كتالوج البرنامج — أكثر من 100 ماركة و1200 طراز بأحدث السنوات.</p>
+      <div class="brands__marquee" dir="ltr">
+        <div class="brands__track" id="brandsTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <h2>ابدأ الآن مجانًا</h2>
+        <p>ثبّت النسخة، أدخل سياراتك، واطبع أول عقد في أقل من عشر دقائق. 3 أيام كاملة بكل المزايا، والدعم معك مدى الحياة. الإصدار الأحدث هو <b>6.1.1</b>.</p>
+        <div class="cta-actions">
+          <!-- Dynamically resolved to the installer in app/ (with GitHub releases fallback). -->
+          <a class="btn btn--lg btn--light" data-app-download href="https://github.com/theday01/Carflow---Car-Rental-Agency-Management/releases/latest" rel="noopener">
+            <span class="material-icons" aria-hidden="true">download</span>
+            تحميل CarFlow 6.1.1
+          </a>
+          <a class="btn btn--lg btn--outline" href="https://wa.me/212623422858" rel="noopener">اطلب تمديد التجربة</a>
+        </div>
+        <p class="hash">SHA-256: بصمة كل إصدار منشورة في SHA256SUMS.txt مع النسخة.</p>
+      </div>
+
+      <div class="sysreq">
+        <h4>متطلبات التشغيل</h4>
+        <ul>
+          <li><span>النظام</span><b>Windows 10 / 11 (64-bit)</b></li>
+          <li><span>المعالج</span><b>ثنائي النواة أو أفضل</b></li>
+          <li><span>الذاكرة</span><b>4 GB RAM</b></li>
+          <li><span>المساحة</span><b>300 MB تقريبًا</b></li>
+          <li><span>الإنترنت</span><b>غير مطلوب</b></li>
+          <li><span>التجربة</span><b>3 أيام مجانًا</b></li>
+          <li><span>الدعم</span><b>مجاني مدى الحياة</b></li>
+          <li><span>المظاهر</span><b>4 جاهزة</b></li>
+          <li><span>المشاركة</span><b>11 منصة عالمية</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--alt" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> أسئلة متكررة</span>
+      <h2>كل ما تسأل عنه قبل التثبيت</h2>
+    </div>
+
+    <div class="faq">
+      <details class="reveal" open>
+        <summary>هل التجربة مجانية فعلًا؟ وكم يومًا؟</summary>
+        <p>نعم. التحميل والتجربة مجانيان بالكامل لمدة 3 أيام، بكل الوحدات وبلا حدود على عدد السيارات أو العقود. لا نطلب بطاقة بنكية ولا حسابًا. إذا احتجت وقتًا أكثر قبل القرار، كلمنا على واتساب ونمدد لك.</p>
+      </details>
+      <details class="reveal">
+        <summary>هل الدعم مجاني بعد الشراء؟</summary>
+        <p>نعم، الدعم الفني عبر واتساب مجاني مدى الحياة. يشمل المساعدة في التثبيت والاستخدام وشرح المزايا وتصحيح أخطاء البرنامج. لا اشتراك سنوي للدعم.</p>
+      </details>
+      <details class="reveal">
+        <summary>هل يمكن تخصيص البرنامج لوكالتي؟</summary>
+        <p>نعم، التخصيص متاح بالكامل: قوالب الطباعة، الشعار، العملة، الضرائب، الحقول، طرق الحساب، الصلاحيات، اللغة والمظهر. أخبرنا بما تحتاجه ونعدّله.</p>
+      </details>
+      <details class="reveal">
+        <summary>هل أحتاج إلى إنترنت؟</summary>
+        <p>لا. النسخة المحلية تعمل كاملة بدون إنترنت، وكل البيانات والصور على جهازك. الإنترنت مطلوب فقط للوضع السحابي أو لإرسال ملاحظة SOS.</p>
+      </details>
+      <details class="reveal">
+        <summary>ما الفرق بين الوضع المحلي والسحابي؟</summary>
+        <p>المحلي: جهاز واحد، بلا حساب، وأسرع. السحابي: عبر Supabase، مع أدوار ومزامنة لحظية بين الموظفين. يمكنك البدء محليًا ثم الربط لاحقًا.</p>
+      </details>
+      <details class="reveal">
+        <summary>كيف أنقل بياناتي الحالية؟</summary>
+        <p>استورد الزبناء من CSV، وأدخل السيارات مرة واحدة. وللنسخ الاحتياطي، صدّر ملف JSON يضم البيانات والصور واستعده على جهاز آخر.</p>
+      </details>
+      <details class="reveal">
+        <summary>هل يعمل على أكثر من جهاز؟</summary>
+        <p>نعم في الوضع السحابي مع أدوار لكل عضو. التراخيص والأجهزة مرتبطة بوكالتك، وتظهر حالة الترخيص داخل البرنامج.</p>
+      </details>
+      <details class="reveal">
+        <summary>ماذا يحدث إذا انقطع الكهرباء أثناء الحفظ؟</summary>
+        <p>البرنامج يكتب في ملف مؤقت أولًا ثم يستبدل الملف الأصلي، ويحفظ نسخة <bdi>.bak</bdi>. عند التشغيل التالي يستعيد آخر نسخة سليمة.</p>
+      </details>
+      <details class="reveal">
+        <summary>هل التطبيق موقّع بشهادة رقمية؟</summary>
+        <p>ليس بعد، لذلك قد يظهر تحذير SmartScreen عند أول تشغيل. اضغط «مزيد من المعلومات» ثم «التشغيل»، أو تحقق من بصمة SHA-256 المنشورة مع النسخة في ملف SHA256SUMS.txt.</p>
+      </details>
+      <details class="reveal">
+        <summary>هل يمكنني نقل بيانات زبنائي من Excel؟</summary>
+        <p>نعم. يستورد CarFlow الزبناء من Excel (.xlsx) وCSV وvCard، مهما كان ترتيب الأعمدة، ويكشف الصفوف الخاطئة قبل الحفظ. وتُصدَّر كل التقارير إلى Excel أصلي وPDF وCSV.</p>
+      </details>
+      <details class="reveal">
+        <summary>كيف يعمل الترخيص بعد انتهاء التجربة؟</summary>
+        <p>تجرب 3 أيام بكل المزايا، ثم تُدخل كود تفعيل مرتبطًا بجهاز الوكالة. النسخة المثبتة تتوقف إذا تعذر التحقق من الترخيص ولا تعمل على جهاز آخر. الدعم والتفعيل عبر واتساب.</p>
+      </details>
+      <details class="reveal">
+        <summary>هل يمكن إرسال دعوة البرنامج لأصدقاء؟</summary>
+        <p>نعم، من صفحة «مشاركة» في الإعدادات. اختر واحدة من 11 منصة عالمية، ولكل منصة أيقونتها الخاصة، أو حمّل بطاقة دعوة بتصميم CarFlow مع رمز QR.</p>
+      </details>
+      <details class="reveal">
+        <summary>هل يعمل على Windows 7 أو 8؟</summary>
+        <p>لا. الإصدار 6.1.1 يحتاج Windows 10 (البناء 17763 أو أحدث) أو Windows 11، بنسخة 64-bit. الأنظمة الأقدم غير مدعومة.</p>
+      </details>
+      <details class="reveal">
+        <summary>هل توجد نسخة للهاتف؟</summary>
+        <p>البرنامج تطبيق سطح مكتب لـ Windows. ويُستعمل الهاتف عبر شبكة الواي فاي لالتقاط صور السيارة والوثائق ورفعها مباشرة، أو لمسح رموز QR للتحقق من الوثائق.</p>
+      </details>
+      <details class="reveal">
+        <summary>هل أحصل على التحديثات مجانًا؟</summary>
+        <p>نعم خلال مدة الاشتراك، ومع باقة مدى الحياة إلى الأبد. يمكنك متابعة كل إصدار في سجل التحديثات داخل البرنامج (الإعدادات ← التحديثات).</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cta reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> جاهز للبدء؟</span>
+        <h3>نظّم وكالتك من أول حجز إلى آخر فاتورة</h3>
+        <p>3 أيام تجربة مجانية بكل المزايا، دعم مباشر عبر واتساب، وتحديثات مستمرة. الإصدار الأحدث 6.1.1.</p>
+      </div>
+      <div class="footer__cta-actions">
+        <a class="btn btn--lg" data-app-download href="https://github.com/theday01/Carflow---Car-Rental-Agency-Management/releases/latest" target="_blank" rel="noopener"><span class="material-icons" aria-hidden="true">download</span> تحميل CarFlow 6.1.1</a>
+        <a class="btn btn--lg btn--ghost" href="https://wa.me/212623422858" target="_blank" rel="noopener"><span class="material-icons" aria-hidden="true">chat</span> تواصل عبر واتساب</a>
+      </div>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#top" style="margin-bottom:12px">
+          <img decoding="async" src="assets/icon.png" alt="" width="36" height="36" />
+          <span>CarFlow<small>CAR RENTAL OS</small></span>
+        </a>
+        <p>نظام تشغيل متكامل لوكالات كراء السيارات. عقود، معاينات، مخالفات، صيانة وتقارير — في تطبيق واحد.</p>
+        <span class="footer__version"><span class="footer__dot" aria-hidden="true"></span> الإصدار 6.1.1 · ديسمبر 2026</span>
+        <div class="footer__platforms">
+          <span class="footer__chip"><span class="material-icons" aria-hidden="true">desktop_windows</span> Windows 10 / 11</span>
+          <span class="footer__chip"><span class="material-icons" aria-hidden="true">offline_bolt</span> يعمل دون إنترنت</span>
+        </div>
+      </div>
+      <div>
+        <h4>البرنامج</h4>
+        <ul class="footer__links">
+          <li><a href="#features"><span class="material-icons" aria-hidden="true">check_circle</span> المزايا</a></li>
+          <li><a href="#whatsnew"><span class="material-icons" aria-hidden="true">new_releases</span> ما الجديد في 6.1.1</a></li>
+          <li><a href="#screens"><span class="material-icons" aria-hidden="true">photo_library</span> الواجهة والشاشات</a></li>
+          <li><a href="#design"><span class="material-icons" aria-hidden="true">palette</span> المظاهر الكلاسيكية</a></li>
+          <li><a href="#pricing"><span class="material-icons" aria-hidden="true">payments</span> الأسعار والباقات</a></li>
+          <li><a href="#download"><span class="material-icons" aria-hidden="true">download</span> التحميل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>المساعدة</h4>
+        <ul class="footer__links">
+          <li><a href="#faq"><span class="material-icons" aria-hidden="true">help</span> الأسئلة الشائعة</a></li>
+          <li><a href="#security"><span class="material-icons" aria-hidden="true">security</span> الأمان والبيانات</a></li>
+          <li><a href="#modules"><span class="material-icons" aria-hidden="true">extension</span> وحدات النظام</a></li>
+          <li><a href="#source"><span class="material-icons" aria-hidden="true">code</span> باقة السورس كود — للمطورين</a></li>
+          <li><a href="https://wa.me/212623422858" target="_blank" rel="noopener"><span class="material-icons" aria-hidden="true">support_agent</span> الدعم المجاني</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>التواصل والطلبات</h4>
+        <ul class="footer__links">
+          <li><a href="https://wa.me/212623422858" target="_blank" rel="noopener"><span class="material-icons" aria-hidden="true">chat</span> واتساب: <bdi dir="ltr">+212 623 422 858</bdi></a></li>
+          <li><a href="https://wa.me/212623422858?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%85%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9" target="_blank" rel="noopener"><span class="material-icons" aria-hidden="true">schedule</span> اطلب تمديد التجربة</a></li>
+          <li><a href="https://github.com/theday01/Carflow---Car-Rental-Agency-Management/issues" target="_blank" rel="noopener"><span class="material-icons" aria-hidden="true">bug_report</span> الإبلاغ عن مشكلة</a></li>
+          <li><a href="#free"><span class="material-icons" aria-hidden="true">redeem</span> التجربة المجانية 3 أيام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2024–2026 CarFlow — حمزة سعدي (Hamza Saadi). جميع الحقوق محفوظة.</span>
+      <span class="footer__lang">
+        <a href="#top" data-lang-toggle data-lang="ar">العربية</a>
+        <span aria-hidden="true">·</span>
+        <a href="#top" data-lang-toggle data-lang="fr">Français</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="العودة إلى الأعلى">
+  <span class="material-icons" aria-hidden="true">arrow_upward</span>
+</button>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="معاينة الصورة">
+  <button class="lightbox__close" type="button" aria-label="إغلاق الصورة">
+    <span class="material-icons" aria-hidden="true">close</span>
+  </button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="الصورة السابقة">
+    <span class="material-icons" aria-hidden="true">chevron_left</span>
+  </button>
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="الصورة التالية">
+    <span class="material-icons" aria-hidden="true">chevron_right</span>
+  </button>
+  <figure class="lightbox__stage">
+    <img decoding="async" id="lightboxImg" src="" alt="" />
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+  <div class="lightbox__count" id="lightboxCount" aria-live="polite"></div>
+</div>
+
+<script src="fr.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
