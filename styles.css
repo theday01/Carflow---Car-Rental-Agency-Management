@@ -565,12 +565,28 @@ html[data-theme="dark"] .card--accent .card__icon { background: rgba(20,184,166,
 .feature-list b { color: var(--ink); font-weight: 700; }
 
 /* about program */
-.about-lines {
-  max-width: 1020px;
+.about-prose {
+  max-width: 780px;
   margin-inline: auto;
+  text-align: start;
 }
-.about-lines .card h3 { font-size: 16px; margin-bottom: 8px; }
-.about-lines .card p { font-size: 14px; color: var(--ink-3); margin: 0; }
+.about-prose p {
+  font-size: clamp(15.5px, 1.7vw, 18px);
+  line-height: 2;
+  color: var(--ink-2);
+  margin: 0 0 22px;
+}
+.about-prose p:first-child::first-letter {
+  font-size: 2.6em;
+  font-weight: 800;
+  color: var(--brand-600, #2563eb);
+  float: inline-start;
+  line-height: 1.1;
+  padding-inline-end: 8px;
+  padding-top: 4px;
+}
+.about-prose p:last-child { margin-bottom: 0; }
+.about-prose strong { color: var(--ink); }
 
 /* deep dive */
 .split {
@@ -1722,4 +1738,214 @@ html[data-theme="dark"] .footer__links a:hover .material-icons { color: var(--br
 }
 @media (prefers-reduced-motion: reduce) {
   .brands__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+}
+
+/* ---------- New Year / winter theme ---------- */
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+}
+
+.ny-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: -8px auto 26px;
+  padding: 10px 18px;
+  max-width: 860px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 180, 255, .55);
+  background: linear-gradient(120deg, rgba(219, 234, 254, .9), rgba(224, 242, 254, .75) 45%, rgba(219, 234, 254, .9));
+  box-shadow: 0 14px 40px -18px rgba(59, 130, 246, .55), inset 0 1px 0 rgba(255, 255, 255, .8);
+  backdrop-filter: blur(6px);
+  animation: ny-shimmer 5s ease-in-out infinite;
+}
+html[data-theme="dark"] .ny-banner {
+  background: linear-gradient(120deg, rgba(30, 58, 138, .55), rgba(14, 42, 92, .45) 45%, rgba(30, 58, 138, .55));
+  border-color: rgba(147, 197, 253, .35);
+  box-shadow: 0 14px 40px -18px rgba(59, 130, 246, .4), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+@keyframes ny-shimmer {
+  0%, 100% { box-shadow: 0 14px 40px -18px rgba(59, 130, 246, .5), inset 0 1px 0 rgba(255, 255, 255, .8); }
+  50% { box-shadow: 0 14px 46px -14px rgba(56, 189, 248, .75), inset 0 1px 0 rgba(255, 255, 255, .8); }
+}
+.ny-banner__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f472b6, #fb923c);
+  color: #fff;
+  flex-shrink: 0;
+}
+.ny-banner__icon .material-icons { font-size: 19px; }
+.ny-banner__text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.ny-banner__text b { color: #dc2626; }
+html[data-theme="dark"] .ny-banner__text b { color: #fca5a5; }
+.ny-banner__cta {
+  flex-shrink: 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #dc2626, #f97316);
+  box-shadow: 0 8px 20px -8px rgba(220, 38, 38, .6);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.ny-banner__cta:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -8px rgba(220, 38, 38, .7); }
+
+/* floating snowflakes inside the hero visual */
+.snowflake {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: #7dd3fc;
+  opacity: .8;
+  pointer-events: none;
+  animation: snowflake-sway 7s ease-in-out infinite;
+  filter: drop-shadow(0 2px 6px rgba(56, 189, 248, .45));
+}
+.snowflake .material-icons { font-size: 26px; }
+.snowflake--1 { inset-block-start: -14px; inset-inline-end: 12%; animation-delay: -1.4s; }
+.snowflake--2 { inset-block-end: -16px; inset-inline-start: 10%; font-size: 34px; color: #bae6fd; animation-delay: -3.6s; }
+.snowflake--3 { inset-block-start: 30%; inset-inline-start: -14px; font-size: 20px; color: #a5f3fc; animation-delay: -5.2s; }
+@keyframes snowflake-sway {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-14px) rotate(10deg); }
+}
+html[data-theme="dark"] .snowflake { color: #e0f2fe; opacity: .9; }
+
+/* New Year pricing card */
+.pricing-card--ny {
+  position: relative;
+  border-color: rgba(244, 63, 94, .45);
+  background: linear-gradient(160deg, rgba(255, 241, 242, .9), rgba(255, 247, 237, .9) 55%, rgba(239, 246, 255, .9));
+  overflow: hidden;
+}
+html[data-theme="dark"] .pricing-card--ny {
+  background: linear-gradient(160deg, rgba(76, 5, 25, .35), rgba(30, 27, 75, .4) 55%, rgba(12, 74, 110, .35));
+  border-color: rgba(251, 113, 133, .5);
+}
+.pricing-card--ny::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .55) 48%, transparent 62%);
+  transform: translateX(-120%);
+  animation: ny-sheen 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+html[data-theme="dark"] .pricing-card--ny::before { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .12) 48%, transparent 62%); }
+@keyframes ny-sheen {
+  0% { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(120%); }
+}
+.pricing-badge--ny {
+  background: linear-gradient(135deg, #e11d48, #f97316);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pricing-badge--ny .material-icons { color: #fff; }
+.pricing-price--offer { color: #e11d48 !important; }
+html[data-theme="dark"] .pricing-price--offer { color: #fb7185 !important; }
+.pricing-old {
+  margin: -4px 0 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.pricing-save {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  vertical-align: middle;
+}
+.ny-count {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #b45309;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+html[data-theme="dark"] .ny-count { color: #fbbf24; }
+.btn--ny {
+  background: linear-gradient(135deg, #dc2626, #f97316) !important;
+  color: #fff !important;
+  border: none;
+  box-shadow: 0 12px 28px -10px rgba(220, 38, 38, .65);
+}
+.btn--ny:hover { transform: translateY(-1px); box-shadow: 0 16px 34px -10px rgba(220, 38, 38, .75); }
+
+@media (max-width: 720px) {
+  .ny-banner { border-radius: 18px; padding: 12px 16px; }
+  .snowflake--3 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #snow { display: none; }
+  .ny-banner, .pricing-card--ny::before, .snowflake { animation: none; }
+}
+
+/* icy winter tint over the hero */
+.hero::before {
+  background:
+    radial-gradient(560px 300px at 82% 4%, rgba(125, 211, 252, .28), transparent 70%),
+    radial-gradient(600px 320px at 74% 8%, rgba(37, 99, 235, .20), transparent 70%),
+    radial-gradient(520px 300px at 18% 22%, rgba(20, 184, 166, .16), transparent 72%);
+}
+html[data-theme="dark"] .hero::before {
+  background:
+    radial-gradient(580px 320px at 82% 4%, rgba(56, 189, 248, .30), transparent 70%),
+    radial-gradient(620px 340px at 74% 6%, rgba(59, 130, 246, .30), transparent 70%),
+    radial-gradient(520px 300px at 16% 26%, rgba(20, 184, 166, .18), transparent 72%);
+}
+
+/* ---------- Winter scene above the footer ---------- */
+.winter-scene {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #060a18 0%, #0b1530 55%, #13254a 100%);
+  border-top: 1px solid rgba(148, 163, 184, .14);
+  margin-top: 72px;
+}
+.winter-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wl-bulb {
+  animation: wlTwinkle 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes wlTwinkle {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+@media (max-width: 720px) {
+  .winter-scene { margin-top: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-bulb { animation: none; opacity: .9; }
 }

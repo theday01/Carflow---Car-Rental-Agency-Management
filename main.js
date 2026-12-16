@@ -25,7 +25,7 @@
 
   var savedTheme = null;
   try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
-  applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), false);
+  applyTheme(savedTheme || 'dark', false);
 
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
@@ -350,4 +350,97 @@
           })
           .catch(function () { /* keep fallback href */ });
       });
+  })();
+
+  /* ---------- New Year: falling snow ---------- */
+  (function snow() {
+    var canvas = document.getElementById('snow');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canvas || reduceMotion) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var flakes = [];
+    var W = 0, H = 0, dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawn(anywhere) {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return {
+        x: Math.random() * W,
+        y: anywhere ? Math.random() * H : -8,
+        r: 0.8 + Math.random() * 2.4,
+        speed: 0.35 + Math.random() * 1.1,
+        drift: 0.15 + Math.random() * 0.5,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.35 + Math.random() * 0.5,
+        dark: dark
+      };
+    }
+
+    function seed() {
+      flakes = [];
+      var count = Math.min(140, Math.round((W * H) / 16000));
+      for (var i = 0; i < count; i++) flakes.push(spawn(true));
+    }
+
+    function tick(t) {
+      ctx.clearRect(0, 0, W, H);
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.speed;
+        f.phase += 0.008;
+        f.x += Math.sin(f.phase) * f.drift * 0.4;
+        if (f.y > H + 8 || f.x < -12 || f.x > W + 12) flakes[i] = spawn(false);
+        var fl = flakes[i];
+        ctx.beginPath();
+        ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+        ctx.fillStyle = dark
+          ? 'rgba(255,255,255,' + fl.alpha.toFixed(2) + ')'
+          : 'rgba(100,116,139,' + (fl.alpha * 0.9).toFixed(2) + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    resize();
+    seed();
+    window.addEventListener('resize', function () { resize(); seed(); });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) requestAnimationFrame(tick);
+    });
+    requestAnimationFrame(tick);
+  })();
+
+  /* ---------- New Year offer countdown (until Feb 1st 2027, 00:00 local time) ---------- */
+  (function nyCountdown() {
+    var els = document.querySelectorAll('[data-ny-countdown]');
+    if (!els.length) return;
+    var end = new Date(2027, 1, 1, 0, 0, 0);
+    var fr = document.documentElement.lang === 'fr';
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      var diff = Math.max(0, end.getTime() - Date.now());
+      var days = Math.floor(diff / 86400000);
+      var hours = Math.floor((diff % 86400000) / 3600000);
+      var mins = Math.floor((diff % 3600000) / 60000);
+      var secs = Math.floor((diff % 60000) / 1000);
+      var text = fr
+        ? 'Se termine dans ' + days + 'j ' + pad(hours) + 'h ' + pad(mins) + 'm ' + pad(secs) + 's'
+        : 'ينتهي العرض خلال ' + days + ' يوم ' + pad(hours) + ' س ' + pad(mins) + ' د ' + pad(secs) + ' ث';
+      els.forEach(function (el) { el.textContent = text; });
+    }
+    tick();
+    setInterval(tick, 1000);
   })();
