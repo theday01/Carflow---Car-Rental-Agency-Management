@@ -1,0 +1,69 @@
+name: Deploy CarFlow Website to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate app installer manifest
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+
+          app_dir = Path("app")
+          app_dir.mkdir(exist_ok=True)
+          ignored = {".gitkeep", ".ds_store", "thumbs.db", "readme.md", "manifest.json", "index.json"}
+          preferred_exts = [".exe", ".msi", ".msix", ".appx", ".zip", ".7z", ".rar", ".dmg", ".pkg", ".appimage", ".deb", ".tar.gz"]
+
+          files = sorted(
+              p.name for p in app_dir.iterdir()
+              if p.is_file() and not p.name.startswith(".") and p.name.lower() not in ignored
+          )
+
+          chosen = None
+          for ext in preferred_exts:
+              for f in files:
+                  if f.lower().endswith(ext):
+                      chosen = f
+                      break
+              if chosen:
+                  break
+          if not chosen and files:
+              chosen = files[0]
+
+          manifest = {"file": chosen, "files": files}
+          (app_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+          print("Generated app/manifest.json:", manifest)
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
