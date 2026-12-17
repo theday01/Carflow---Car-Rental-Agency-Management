@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-uf-standalone="1">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CarFlow — قبل أن ترحل…</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="uninstall-feedback.css" />
+<style>
+  html, body { margin: 0; min-height: 100%; background: #070b14; }
+  #ufClosed { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center;
+              padding: 20px; color: #e2e8f0; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+              background: #070b14; }
+  #ufClosed[hidden] { display: none; }
+  #ufClosed .uf__card { text-align: center; }
+</style>
+</head>
+<body>
+
+<div id="ufOverlay" class="uf" dir="rtl" hidden>
+  <div class="uf__card" role="dialog" aria-modal="true" aria-labelledby="ufTitle">
+    <button type="button" class="uf__close" id="ufClose" aria-label="إغلاق">&times;</button>
+
+    <div id="ufForm">
+      <div class="uf__badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg>
+      </div>
+      <h2 class="uf__title" id="ufTitle"></h2>
+      <p class="uf__sub" id="ufSub"></p>
+      <div class="uf__opts" id="ufOpts" role="radiogroup"></div>
+      <textarea class="uf__note" id="ufNote" rows="3"></textarea>
+      <div class="uf__actions">
+        <button type="button" class="uf__btn uf__btn--primary" id="ufSend"></button>
+        <button type="button" class="uf__btn uf__btn--ghost" id="ufCancel"></button>
+      </div>
+      <div class="uw__token" id="ufTokenBox" hidden>
+        <input class="uw__input" id="ufToken" type="password" autocomplete="off" />
+        <button type="button" class="uf__btn uf__btn--primary uw__tokbtn" id="ufTokenSave"></button>
+      </div>
+      <p class="uf__hint" id="ufHint" aria-live="polite"></p>
+      <div style="text-align:center"><a class="uf__view-link" id="ufViewLink" href="?whyuni=1"></a></div>
+    </div>
+
+    <div class="uf__done" id="ufDone" hidden>
+      <div class="uf__done-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h2 class="uf__title" id="ufDoneTitle"></h2>
+      <p class="uf__sub" id="ufDoneSub"></p>
+    </div>
+  </div>
+</div>
+
+<div id="uwOverlay" class="uf" dir="rtl" hidden>
+  <div class="uf__card uw__card" role="dialog" aria-modal="true" aria-labelledby="uwTitle">
+    <button type="button" class="uf__close" id="uwClose" aria-label="إغلاق">&times;</button>
+    <div class="uf__badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg>
+    </div>
+    <h2 class="uf__title" id="uwTitle"></h2>
+    <p class="uf__sub" id="uwSub"></p>
+    <div class="uw__stats" id="uwStats"></div>
+    <div class="uw__list" id="uwList"></div>
+    <p class="uf__hint" id="uwHint" aria-live="polite"></p>
+    <div class="uw__token" id="uwTokenBox" hidden>
+      <input class="uw__input" id="uwToken" type="password" autocomplete="off" />
+      <button type="button" class="uf__btn uf__btn--primary uw__tokbtn" id="uwTokenSave"></button>
+    </div>
+    <div class="uf__actions">
+      <button type="button" class="uf__btn uf__btn--primary" id="uwRefresh"></button>
+      <button type="button" class="uf__btn uf__btn--ghost" id="uwBack"></button>
+    </div>
+  </div>
+</div>
+
+<div id="ufClosed" hidden>
+  <div class="uf__card" role="dialog" aria-modal="true">
+    <p class="uf__sub" id="ufClosedMsg" style="margin-bottom:16px"></p>
+    <button type="button" class="uf__btn uf__btn--primary" id="ufClosedBack"></button>
+  </div>
+</div>
+
+<script src="whyuni-config.local.js"></script>
+<script src="uninstall-feedback.js"></script>
+</body>
+</html>
