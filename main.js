@@ -425,12 +425,12 @@
   (function nyCountdown() {
     var els = document.querySelectorAll('[data-ny-countdown]');
     if (!els.length) return;
-    var end = new Date(2027, 1, 1, 0, 0, 0);
-    var fr = document.documentElement.lang === 'fr';
+    var end = new Date(2027, 1, 2, 0, 0, 0);
 
     function pad(n) { return String(n).padStart(2, '0'); }
 
     function tick() {
+      var fr = document.documentElement.lang === 'fr';
       var diff = Math.max(0, end.getTime() - Date.now());
       var days = Math.floor(diff / 86400000);
       var hours = Math.floor((diff % 86400000) / 3600000);
@@ -443,4 +443,13 @@
     }
     tick();
     setInterval(tick, 1000);
+  })();
+
+
+  /* ---------- New Year offer visibility (until end of 1 Feb 2027) ---------- */
+  (function newYearOfferVisibility() {
+    var active = Date.now() < new Date(2027, 1, 2, 0, 0, 0).getTime();
+    document.querySelectorAll('[data-ny-offer]').forEach(function (el) { el.hidden = !active; });
+    document.querySelectorAll('[data-ny-regular]').forEach(function (el) { el.hidden = active; });
+    document.documentElement.classList.toggle('has-ny-topbar', active);
   })();

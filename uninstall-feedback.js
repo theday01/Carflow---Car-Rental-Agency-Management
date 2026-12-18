@@ -34,17 +34,16 @@
       send: 'إرسال الملاحظة',
       sending: 'جارٍ الحفظ…',
       cancel: 'لاحقاً',
-      hint: 'اختر سبباً واحداً أولاً.',
+      hint: 'اختر سبباً واحداً على الأقل.',
       saveErr: 'تعذّر الحفظ. تحقّق من الاتصال ثم حاول مرة أخرى.',
       noToken: 'الحفظ غير مُفعَّل بعد. أضف مفتاح GitHub في الصفحة.',
       tokenAsk: 'أدخل مفتاح GitHub مرة واحدة ليُحفظ في هذا المتصفح ثم يُرسل الرد.',
       doneTitle: 'شكراً لملاحظتك',
-      doneSub: 'حُفظت ملاحظتك في GitHub وسنعمل على تحسين CarFlow. نتمنى أن نراك مرة أخرى.',
-      viewLink: 'عرض الردود المحفوظة',
+      doneSub: 'شكراً، وصلتنا ملاحظتك وسيطّلع عليها المطوّر. نتمنّى أن نراك مرة أخرى.',
       closedMsg: 'أُغلقت الصفحة. يمكنك إغلاق هذا التبويب الآن.',
       reopen: 'العودة إلى الصفحة',
       vTitle: 'ردود إلغاء التثبيت',
-      vSub: 'كل الردود محفوظة في الملف whyuni.json داخل مستودع GitHub.',
+      vSub: 'الردود المحفوظة.',
       vEmpty: 'لا توجد ردود بعد.',
       vLoading: 'جارٍ التحميل…',
       vRefresh: 'تحديث',
@@ -59,17 +58,17 @@
       vLangAr: 'عربية',
       vLangFr: 'فرنسية',
       reasons: [
-        ['💰', 'السعر مرتفع'],
-        ['🧩', 'البرنامج لا يلبي احتياجاتي'],
-        ['🛠️', 'واجهت مشكلة تقنية'],
-        ['🐌', 'البرنامج بطيء'],
-        ['📚', 'البرنامج صعب الاستخدام'],
-        ['🔄', 'انتقلت إلى برنامج آخر'],
-        ['🔑', 'مشكلة في الترخيص أو التفعيل'],
-        ['📞', 'لم أتلقَّ دعماً فنياً كافياً'],
-        ['🧪', 'كنت أجرّب النسخة المجانية فقط'],
-        ['📦', 'لم أعد أحتاج البرنامج'],
-        ['✨', 'سبب آخر']
+        ['السعر مرتفع'],
+        ['البرنامج لا يلبي احتياجاتي'],
+        ['واجهت مشكلة تقنية'],
+        ['البرنامج بطيء'],
+        ['البرنامج صعب الاستخدام'],
+        ['انتقلت إلى برنامج آخر'],
+        ['مشكلة في الترخيص أو التفعيل'],
+        ['لم أتلقَّ دعماً فنياً كافياً'],
+        ['كنت أجرّب النسخة المجانية فقط'],
+        ['لم أعد أحتاج البرنامج'],
+        ['سبب آخر']
       ]
     },
     fr: {
@@ -81,17 +80,16 @@
       send: 'Envoyer',
       sending: 'Enregistrement…',
       cancel: 'Plus tard',
-      hint: 'Choisissez d’abord une raison.',
+      hint: 'Choisissez au moins une raison.',
       saveErr: 'Échec de l’enregistrement. Vérifiez la connexion et réessayez.',
       noToken: 'L’enregistrement n’est pas encore activé. Ajoutez la clé GitHub dans la page.',
       tokenAsk: 'Entrez la clé GitHub une seule fois : elle sera enregistrée dans ce navigateur, puis l’avis sera envoyé.',
       doneTitle: 'Merci pour votre avis',
-      doneSub: 'Votre avis est enregistré sur GitHub. Nous continuerons d’améliorer CarFlow. À bientôt.',
-      viewLink: 'Voir les réponses enregistrées',
+      doneSub: 'Merci, votre avis nous est bien parvenu et sera transmis au développeur. À bientôt.',
       closedMsg: 'La page est fermée. Vous pouvez fermer cet onglet.',
       reopen: 'Rouvrir la page',
       vTitle: 'Réponses de désinstallation',
-      vSub: 'Toutes les réponses sont enregistrées dans le fichier whyuni.json du dépôt GitHub.',
+      vSub: 'Les réponses enregistrées.',
       vEmpty: 'Aucune réponse pour le moment.',
       vLoading: 'Chargement…',
       vRefresh: 'Actualiser',
@@ -106,17 +104,17 @@
       vLangAr: 'Arabe',
       vLangFr: 'Français',
       reasons: [
-        ['💰', 'Le prix est trop élevé'],
-        ['🧩', 'Le logiciel ne répond pas à mes besoins'],
-        ['🛠️', 'J’ai rencontré un problème technique'],
-        ['🐌', 'Le logiciel est lent'],
-        ['📚', 'Il est difficile à utiliser'],
-        ['🔄', 'Je suis passé à un autre logiciel'],
-        ['🔑', 'Problème de licence ou d’activation'],
-        ['📞', 'Le support ne m’a pas assez aidé'],
-        ['🧪', 'Je testais seulement la version gratuite'],
-        ['📦', 'Je n’en ai plus besoin'],
-        ['✨', 'Autre raison']
+        ['Le prix est trop élevé'],
+        ['Le logiciel ne répond pas à mes besoins'],
+        ['J’ai rencontré un problème technique'],
+        ['Le logiciel est lent'],
+        ['Il est difficile à utiliser'],
+        ['Je suis passé à un autre logiciel'],
+        ['Problème de licence ou d’activation'],
+        ['Le support ne m’a pas assez aidé'],
+        ['Je testais seulement la version gratuite'],
+        ['Je n’en ai plus besoin'],
+        ['Autre raison']
       ]
     }
   };
@@ -159,8 +157,8 @@
     var tokenBox = document.getElementById('ufTokenBox');
     var tokenInput = document.getElementById('ufToken');
     var tokenSaveBtn = document.getElementById('ufTokenSave');
-    var selected = '';
-    var selectedIdx = -1;
+    var selected = [];
+    var selectedIdx = [];
 
     overlay.dir = t.dir;
     overlay.lang = lang;
@@ -176,32 +174,31 @@
     }
     document.getElementById('ufDoneTitle').textContent = t.doneTitle;
     document.getElementById('ufDoneSub').textContent = t.doneSub;
-    document.getElementById('ufViewLink').textContent = t.viewLink;
-    document.getElementById('ufViewLink').href = '?whyuni=1&lang=' + lang;
-
     t.reasons.forEach(function (r, i) {
       var label = document.createElement('label');
       label.className = 'uf__opt' + (i === t.reasons.length - 1 ? ' uf__opt--wide' : '');
       var input = document.createElement('input');
-      input.type = 'radio';
+      input.type = 'checkbox';
       input.name = 'ufReason';
       input.value = String(i);
-      var ico = document.createElement('span');
-      ico.className = 'uf__ico';
-      ico.setAttribute('aria-hidden', 'true');
-      ico.textContent = r[0];
+      var dot = document.createElement('span');
+      dot.className = 'uf__dot';
+      dot.setAttribute('aria-hidden', 'true');
       var txt = document.createElement('span');
-      txt.textContent = r[1];
+      txt.className = 'uf__opt-text';
+      txt.textContent = r[0];
       label.appendChild(input);
-      label.appendChild(ico);
+      label.appendChild(dot);
       label.appendChild(txt);
       input.addEventListener('change', function () {
-        selected = r[1];
-        selectedIdx = i;
+        var pos = selectedIdx.indexOf(i);
+        if (input.checked) {
+          if (pos === -1) { selectedIdx.push(i); selected.push(r[0]); }
+        } else {
+          if (pos !== -1) { selectedIdx.splice(pos, 1); selected.splice(pos, 1); }
+        }
         hint.textContent = '';
-        Array.prototype.forEach.call(optsBox.querySelectorAll('.uf__opt'), function (el) {
-          el.classList.toggle('is-selected', el === label);
-        });
+        label.classList.toggle('is-selected', input.checked);
       });
       optsBox.appendChild(label);
     });
@@ -265,7 +262,7 @@
     }
 
     function submitFeedback() {
-      if (!selected) {
+      if (!selected.length) {
         hint.textContent = t.hint;
         optsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
@@ -278,13 +275,15 @@
         return;
       }
       tokenBox.hidden = true;
+      var reasons = selected.slice();
+      var idxs = selectedIdx.slice();
       var rec = {
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
         at: new Date().toISOString(),
         lang: lang,
         ver: params.get('ver') || '',
-        idx: selectedIdx,
-        reason: selected,
+        idx: idxs.length === 1 ? idxs[0] : idxs,
+        reason: reasons.length === 1 ? reasons[0] : reasons,
         note: note.value.trim()
       };
       sendBtn.disabled = true;
@@ -307,7 +306,7 @@
         saveStoredToken(val);
         tokenInput.value = '';
         tokenBox.hidden = true;
-        if (selected) submitFeedback();
+        if (selected.length) submitFeedback();
         else hint.textContent = t.hint;
       });
     }
@@ -378,8 +377,18 @@
         return;
       }
 
+      function reasonList(r) {
+        if (Array.isArray(r.reason) && r.reason.length) return r.reason;
+        if (r.reason) return [r.reason];
+        var ids = Array.isArray(r.idx) ? r.idx : (r.idx === undefined || r.idx === null || r.idx === '' ? [] : [r.idx]);
+        return ids.map(function (i) { var rr = t.reasons[parseInt(i, 10)]; return rr ? rr[0] : ''; }).filter(Boolean);
+      }
+
       var counts = {};
-      list.forEach(function (r) { counts[r.idx] = (counts[r.idx] || 0) + 1; });
+      list.forEach(function (r) {
+        var ids = Array.isArray(r.idx) ? r.idx : (r.idx === undefined || r.idx === null || r.idx === '' ? [] : [r.idx]);
+        ids.forEach(function (k) { counts[k] = (counts[k] || 0) + 1; });
+      });
       var totalChip = document.createElement('span');
       totalChip.className = 'uw__chip';
       totalChip.innerHTML = '<b>' + list.length + '</b><span>' + t.vCount('').trim() + '</span>';
@@ -390,7 +399,7 @@
         if (!rr) return;
         var chip = document.createElement('span');
         chip.className = 'uw__chip';
-        chip.textContent = rr[0] + ' ' + rr[1] + ' · ' + counts[k];
+        chip.textContent = rr[0] + ' · ' + counts[k];
         stats.appendChild(chip);
       });
 
@@ -399,10 +408,10 @@
         item.className = 'uw__item';
         var top = document.createElement('div');
         top.className = 'uw__item-top';
-        var rr = t.reasons[r.idx];
+        var reasons = reasonList(r);
         var reason = document.createElement('span');
         reason.className = 'uw__reason';
-        reason.textContent = (rr ? rr[0] + ' ' : '') + (r.reason || (rr ? rr[1] : ''));
+        reason.textContent = reasons.length ? reasons.join('، ') : '';
         top.appendChild(reason);
         var date = document.createElement('span');
         date.textContent = fmtDate(r.at);
